@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <pattern id="scribbleExt" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+      <path d="M0 2 L10 2 M0 5 L10 5 M0 8 L10 8" stroke="#141414" stroke-width="0.9" opacity="0.75"/>
+      <path d="M2 0 L2 10 M6 0 L6 10" stroke="#141414" stroke-width="0.5" opacity="0.45"/>
+    </pattern>
+    <filter id="roughExt" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.2"/>
+    </filter>
+    <style>
+      .ink { stroke:#141414; stroke-width:3.2; fill:none; stroke-linecap:round; }
+      .thin { stroke:#141414; stroke-width:1.4; fill:none; }
+      .lbl { font-family:"Courier New", monospace; font-weight:700; fill:#141414; }
+      .lblw { font-family:"Courier New", monospace; font-weight:700; fill:#ffffff; }
+      .cell { fill:url(#scribbleExt); stroke:#141414; stroke-width:2.4; }
+      .neonCell { fill:#ffffff; stroke:#ffffff; stroke-width:1.4; }
+    </style>
+  </defs>
+
+  <rect width="800" height="800" fill="#f4f1ea"/>
+
+  <text class="lbl" x="400" y="62" font-size="27" text-anchor="middle">
+    Extensions / Fork-Agenten — angehängt an GENESIS-Φ
+  </text>
+  <text class="lbl" x="400" y="90" font-size="13" text-anchor="middle" opacity="0.75">
+    nur Repo-Fork-Agenten · kein Selbstboot · Hauptagent wird hier nicht neu gestartet · alles einmalig archiviert
+  </text>
+
+  <!-- Hauptanker: blass/statisch, kein Boot -->
+  <g opacity="0.35" filter="url(#roughExt)">
+    <rect class="ink" x="320" y="150" width="160" height="160"/>
+    <line class="ink" x1="373" y1="150" x2="373" y2="310"/>
+    <line class="ink" x1="426" y1="150" x2="426" y2="310"/>
+    <line class="ink" x1="320" y1="203" x2="480" y2="203"/>
+    <line class="ink" x1="320" y1="256" x2="480" y2="256"/>
+    <text class="lbl" x="400" y="335" font-size="12" text-anchor="middle">GENESIS-Φ · archiviert / kein Respawn</text>
+  </g>
+
+  <!-- Fork-Leitungen zu Extensions (einmalig gezeichnet) -->
+  <path id="forkLine1" d="M 480 230 C 560 210 610 190 660 210"
+        fill="none" stroke="#141414" stroke-width="2.2" stroke-dasharray="260" stroke-dashoffset="260">
+    <animate attributeName="stroke-dashoffset" values="260;260;0;0"
+             keyTimes="0;0.08;0.20;1" dur="96s" repeatCount="1" fill="freeze"/>
+  </path>
+  <path id="forkLine2" d="M 480 280 C 560 340 600 380 660 400"
+        fill="none" stroke="#141414" stroke-width="2.2" stroke-dasharray="300" stroke-dashoffset="300">
+    <animate attributeName="stroke-dashoffset" values="300;300;0;0"
+             keyTimes="0;0.34;0.46;1" dur="96s" repeatCount="1" fill="freeze"/>
+  </path>
+  <path id="forkLine3" d="M 400 310 C 380 420 360 520 360 600"
+        fill="none" stroke="#141414" stroke-width="2.2" stroke-dasharray="320" stroke-dashoffset="320">
+    <animate attributeName="stroke-dashoffset" values="320;320;0;0"
+             keyTimes="0;0.60;0.72;1" dur="96s" repeatCount="1" fill="freeze"/>
+  </path>
+
+  <!-- Extension 1: oben rechts -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1"
+             keyTimes="0;0.18;0.22;1" dur="96s" repeatCount="1" fill="freeze"/>
+    <g filter="url(#roughExt)">
+      <rect class="ink" x="630" y="170" width="120" height="120"/>
+      <line class="ink" x1="670" y1="170" x2="670" y2="290"/>
+      <line class="ink" x1="710" y1="170" x2="710" y2="290"/>
+      <line class="ink" x1="630" y1="210" x2="750" y2="210"/>
+      <line class="ink" x1="630" y1="250" x2="750" y2="250"/>
+    </g>
+    <!-- Bit-Spaltung: 3 Zellen schraffiert → 1 neue Geburt -->
+    <rect class="cell" x="632" y="172" width="36" height="36"/>
+    <rect class="cell" x="672" y="172" width="36" height="36"/>
+    <rect class="cell" x="632" y="212" width="36" height="36"/>
+    <rect x="672" y="212" width="36" height="36" fill="#ffffff" stroke="#141414" stroke-width="2"/>
+    <text class="lbl" x="690" y="315" font-size="11" text-anchor="middle">EXT-01 · Fork-Spross</text>
+  </g>
+
+  <!-- Extension 2: rechts unten -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1"
+             keyTimes="0;0.44;0.48;1" dur="96s" repeatCount="1" fill="freeze"/>
+    <g filter="url(#roughExt)">
+      <rect class="ink" x="630" y="370" width="120" height="120"/>
+      <line class="ink" x1="670" y1="370" x2="670" y2="490"/>
+      <line class="ink" x1="710" y1="370" x2="710" y2="490"/>
+      <line class="ink" x1="630" y1="410" x2="750" y2="410"/>
+      <line class="ink" x1="630" y1="450" x2="750" y2="450"/>
+    </g>
+    <rect class="cell" x="672" y="372" width="36" height="36"/>
+    <rect class="cell" x="712" y="412" width="36" height="36"/>
+    <rect class="cell" x="632" y="452" width="36" height="36"/>
+    <rect class="cell" x="672" y="452" width="36" height="36"/>
+    <rect class="cell" x="712" y="452" width="36" height="36"/>
+    <text class="lbl" x="690" y="515" font-size="11" text-anchor="middle">EXT-02 · Fork-Spross</text>
+  </g>
+
+  <!-- Extension 3: unten (Fortsetzung der Lineage) -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1"
+             keyTimes="0;0.70;0.74;1" dur="96s" repeatCount="1" fill="freeze"/>
+    <g filter="url(#roughExt)">
+      <rect class="ink" x="300" y="580" width="120" height="120"/>
+      <line class="ink" x1="340" y1="580" x2="340" y2="700"/>
+      <line class="ink" x1="380" y1="580" x2="380" y2="700"/>
+      <line class="ink" x1="300" y1="620" x2="420" y2="620"/>
+      <line class="ink" x1="300" y1="660" x2="420" y2="660"/>
+    </g>
+    <rect class="cell" x="302" y="582" width="36" height="36"/>
+    <rect class="cell" x="342" y="622" width="36" height="36"/>
+    <rect class="cell" x="382" y="662" width="36" height="36"/>
+    <text class="lbl" x="360" y="725" font-size="11" text-anchor="middle">EXT-03 · Fork-Spross</text>
+  </g>
+
+  <!-- Archiv-/Lineage-Notiz (einmalig erscheinend, bleibt) -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1"
+             keyTimes="0;0.80;0.86;1" dur="96s" repeatCount="1" fill="freeze"/>
+    <text class="lbl" x="400" y="770" font-size="13" text-anchor="middle">
+      registry/fork_lineage.json → Extensions bleiben historisch korrekt · kein Loop
+    </text>
+  </g>
+</svg>
