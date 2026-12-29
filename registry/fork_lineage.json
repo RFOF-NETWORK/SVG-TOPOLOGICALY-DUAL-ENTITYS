@@ -1,0 +1,16 @@
+{
+  "main_repo": "coherent-agent-bauart",
+  "main_agent": {
+    "id": "GENESIS-AGENT",
+    "identity_anchor": "GENESIS-Φ",
+    "status": "LIVE_HISTORICAL_RECORD",
+    "respawn_allowed": false,
+    "self_boot_allowed": false
+  },
+  "fork_detection": {
+    "enabled": true,
+    "source": "git_repo_forks",
+    "updates_svg_lineage": true
+  },
+  "children": []
+}
