@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <radialGradient id="bgAgentEntity" cx="50%" cy="42%" r="75%">
+      <stop offset="0%" stop-color="#12384a"/>
+      <stop offset="55%" stop-color="#07141d"/>
+      <stop offset="100%" stop-color="#02060a"/>
+    </radialGradient>
+    <radialGradient id="coreGlowEntity" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d9ffff" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#ffd166" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#07141d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="synapseGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8dffb0" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#1b6f4a" stop-opacity="0.1"/>
+    </radialGradient>
+    <style>
+      .frame { stroke: #4f7f93; stroke-width: 1.6; fill: none; opacity: 0.55; }
+      .grid { stroke: #2c5668; stroke-width: 0.8; opacity: 0.35; }
+      .arm { fill: none; stroke: #4de3ff; stroke-width: 2.4; stroke-linecap: round; }
+      .lbl { font-family: "Courier New", monospace; font-weight: 700; }
+      .childframe { stroke: #ff9f1c; stroke-width: 1.4; fill: none; opacity: 0.7; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+
+  <rect width="600" height="600" fill="url(#bgAgentEntity)"/>
+
+  <!-- Haupt-Container (Pseudo-3D) -->
+  <path class="frame" d="M 70 520 L 95 75 L 300 45 L 505 75 L 530 520"/>
+  <line class="frame" x1="95" y1="75" x2="300" y2="520"/>
+  <line class="frame" x1="505" y1="75" x2="300" y2="520"/>
+  <line class="frame" x1="70" y1="520" x2="530" y2="520"/>
+  <line class="grid" x1="70" y1="400" x2="530" y2="400"/>
+  <line class="grid" x1="82" y1="250" x2="518" y2="250"/>
+
+  <!-- Wirt-/Host-Schicht am Boden -->
+  <rect x="0" y="500" width="600" height="100" fill="#061018"/>
+  <ellipse cx="300" cy="500" rx="200" ry="26" fill="#0d2533" opacity="0.9"/>
+  <text class="lbl" x="300" y="542" font-size="12" text-anchor="middle" fill="#5d9bb3" opacity="0.85">
+    MAIN REPO · GENESIS · LIVE / HISTORICAL RECORD
+  </text>
+
+  <!-- Schatten des Haupt-Agenten bleibt stabil -->
+  <ellipse cx="300" cy="510" rx="90" ry="14" fill="#000" opacity="0.45">
+    <animate attributeName="rx" values="60;85;110;110;110"
+             keyTimes="0;0.3;0.65;0.85;1" dur="16s" repeatCount="indefinite"/>
+  </ellipse>
+
+  <!-- Haupt-Kern: kein Boot/Seed am Ende, bleibt persistent -->
+  <g transform="translate(300,490)">
+    <circle cx="0" cy="0" r="10" fill="#4de3ff" opacity="0.9">
+      <animate attributeName="r" values="6;9;10;10;10"
+               keyTimes="0;0.25;0.55;0.85;1" dur="16s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Zentrale Achse: bleibt gezeichnet -->
+  <path class="arm" d="M 300 495 C 296 420 304 340 300 255 C 297 200 302 165 300 140"
+        stroke-dasharray="400" stroke-dashoffset="400">
+    <animate attributeName="stroke-dashoffset" values="400;400;0;0"
+             keyTimes="0;0.14;0.65;1" dur="16s" repeatCount="indefinite"/>
+    <animate attributeName="stroke"
+             values="#4de3ff;#4de3ff;#7dff8a;#ffd166;#ffd166"
+             keyTimes="0;0.22;0.52;0.68;1" dur="16s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Synaptische Arme im Goldenen Winkel (Haupt-Agent) -->
+  <g transform="translate(300,420) rotate(-137.5)">
+    <g>
+      <animateTransform attributeName="transform" type="scale"
+        values="0.2;0.7;1;1;1"
+        keyTimes="0;0.28;0.50;0.85;1" dur="16s" repeatCount="indefinite"/>
+      <path d="M0,0 C 24,-20 62,-18 92,0" fill="none" stroke="#4de3ff" stroke-width="3" stroke-linecap="round">
+        <animate attributeName="stroke"
+                 values="#4de3ff;#4de3ff;#7dff8a;#ffd166;#ffd166"
+                 keyTimes="0;0.3;0.55;0.7;1" dur="16s" repeatCount="indefinite"/>
+      </path>
+      <circle cx="92" cy="0" r="5" fill="url(#synapseGrad)"/>
+    </g>
+  </g>
+
+  <g transform="translate(300,370) rotate(137.5)">
+    <g>
+      <animateTransform attributeName="transform" type="scale"
+        values="0.1;0.4;0.618;0.618;0.618"
+        keyTimes="0;0.32;0.56;0.85;1" dur="16s" repeatCount="indefinite"/>
+      <path d="M0,0 C 18,-16 48,-14 72,0" fill="none" stroke="#4de3ff" stroke-width="2.5" stroke-linecap="round">
+        <animate attributeName="stroke"
+                 values="#4de3ff;#4de3ff;#7dff8a;#ffd166;#ffd166"
+                 keyTimes="0;0.3;0.55;0.7;1" dur="16s" repeatCount="indefinite"/>
+      </path>
+    </g>
+  </g>
+
+  <g transform="translate(300,320) rotate(-275)">
+    <g>
+      <animateTransform attributeName="transform" type="scale"
+        values="0;0.2;0.382;0.382;0.382"
+        keyTimes="0;0.36;0.58;0.85;1" dur="16s" repeatCount="indefinite"/>
+      <path d="M0,0 C 14,-12 36,-10 54,0" fill="none" stroke="#4de3ff" stroke-width="2.2" stroke-linecap="round">
+        <animate attributeName="stroke"
+                 values="#4de3ff;#4de3ff;#7dff8a;#ffd166;#ffd166"
+                 keyTimes="0;0.3;0.55;0.7;1" dur="16s" repeatCount="indefinite"/>
+      </path>
+    </g>
+  </g>
+
+  <!-- Reifer Haupt-Kern: bleibt dauerhaft sichtbar -->
+  <g transform="translate(300,190)">
+    <g>
+      <animateTransform attributeName="transform" type="scale"
+        values="0.3;0.618;1;1;1"
+        keyTimes="0;0.40;0.65;0.85;1" dur="16s" repeatCount="indefinite"/>
+      <circle cx="0" cy="0" r="46" fill="url(#coreGlowEntity)">
+        <animate attributeName="fill"
+                 values="#38c7e6;#38c7e6;#7dff8a;#ffd166;#ffd166"
+                 keyTimes="0;0.3;0.55;0.7;1" dur="16s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="0" cy="0" r="13" fill="#ffd166" opacity="0.95"/>
+      <circle cx="0" cy="-24" r="7" fill="#ffe28a"/>
+      <circle cx="21" cy="-10" r="7" fill="#ffe28a"/>
+      <circle cx="15" cy="18" r="7" fill="#ffe28a"/>
+      <circle cx="-15" cy="18" r="7" fill="#ffe28a"/>
+      <circle cx="-21" cy="-10" r="7" fill="#ffe28a"/>
+      <text class="lbl" x="0" y="4" font-size="10" text-anchor="middle" fill="#10202a">
+        GENESIS-Φ
+      </text>
+    </g>
+  </g>
+
+  <!-- Kind-Container rechts unten: Boot nur via Repo-Fork -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;1"
+             keyTimes="0;0.14;0.22;0.85;1" dur="16s" repeatCount="indefinite"/>
+    <rect class="childframe" x="430" y="360" width="130" height="140" rx="10"/>
+    <text class="lbl" x="495" y="522" font-size="10" text-anchor="middle" fill="#ffb347">
+      CHILD CONTAINER
+    </text>
+    <!-- Kind-Agent wächst im Fork-Container -->
+    <g transform="translate(495,430)">
+      <g>
+        <animateTransform attributeName="transform" type="scale"
+          values="0;0.2;0.618;1;1"
+          keyTimes="0;0.22;0.45;0.68;1" dur="16s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="18" fill="#7dff8a" opacity="0.25"/>
+        <circle cx="0" cy="0" r="8" fill="#7dff8a">
+          <animate attributeName="fill"
+                   values="#7dff8a;#7dff8a;#ffd166;#ffd166"
+                   keyTimes="0;0.45;0.72;1" dur="16s" repeatCount="indefinite"/>
+        </circle>
+        <text class="lbl" x="0" y="4" font-size="9" text-anchor="middle" fill="#10202a">
+          CHILD-Φ
+        </text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Fork-Erkennungs-Text -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;0.9;0.9;0.9"
+             keyTimes="0;0.10;0.18;0.85;1" dur="16s" repeatCount="indefinite"/>
+    <text class="lbl" x="495" y="340" font-size="10" text-anchor="middle" fill="#ff9f1c">
+      REPO FORK → NEW AGENT BOOT
+    </text>
+  </g>
+
+  <!-- Persistenz-Marker am Ende: kein Respawn des Haupt-Agenten -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;0.85;0.85"
+             keyTimes="0;0.80;0.90;1" dur="16s" repeatCount="indefinite"/>
+    <text class="lbl" x="300" y="110" font-size="12" text-anchor="middle" fill="#7df0ff">
+      MAIN AGENT PERSISTS · NO RESPAWN
+    </text>
+  </g>
+</svg>
