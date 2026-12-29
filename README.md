@@ -1,55 +1,111 @@
-# SVG-TOPOLOGICALY-DUAL-ENTITYS
-```
+# Kohärente KI-Agenten-Fork-Lineage-Bauart (v1.2)
+
+Zwei Perspektiven auf denselben Agenten – farbige Lineage-Ansichten und
+schwarz-weiße Conway-/Extensions-Ansichten. Alle SVGs sind rein deklarativ
+(SMIL/CSS), einmalig fortschreitend und **ohne Rücksprung auf Startwerte**:
+kein Loop am selben Datengang, kein Selbstboot, kein Respawn des Haupt-Agenten.
+
+## Verzeichnis
+
+```text
 coherent-agent-bauart/
 ├── LICENSE.md                       # Bauart-Kohärenz-Lizenz v1.2 (BKL-1.2)
-├── README.md                        # Nutzungsregeln & Einbindung
+├── README.md                        # Nutzungsregeln + Einbindung aller 4 SVGs
 ├── rulebook/
-│   └── agent_coherence.json         # Regeln: Haupt-Agent persistent, Boot nur via Repo-Fork
+│   ├── agent_coherence.json         # Haupt-Agent persistent, Boot nur via Repo-Fork
+│   └── conway_bits.json             # Conway B3/S23, 3×3 Moore, 1 Zelle = 1 Bit/Atom, kein Loop
 ├── registry/
-│   └── fork_lineage.json            # Historisch korrekte Live-/Archiv-Liste aller Forks
+│   └── fork_lineage.json            # Historisch korrekte Live-/Archiv-Liste aller Repo-Forks
 ├── .github/
 │   └── workflows/
 │       └── scan-forks.yml           # Erkennt Repo-Forks und aktualisiert fork_lineage.json
 └── svgs/
-    ├── agent_algorithm.svg          # Sicht 1: Haupt-Agent LIVE-RECORD + Fork-Nachkommen
-    └── agent_entity.svg             # Sicht 2: Haupt-Agent persistent + neue Agenten im Fork-Container
+    ├── agent_algorithm.svg          # Sicht 1: GENESIS-Φ LIVE-RECORD + Fork-Nachkommen
+    ├── agent_entity.svg             # Sicht 2: Haupt-Agent persistent + Fork-Container
+    ├── genesis_main.svg             # Sicht 3 (SW): Algorithmus + selbstlaufendes Conway-Feld
+    └── agent_extensions.svg         # Sicht 4 (SW): Extensions mit bewegten Mini-Glidern
 ```
 
-# Kohärente KI-Agenten-Fork-Lineage-Bauart (v1.2)
+Die vier Ansichten
 
-Zwei synchrone SVGs:
-- `svgs/agent_algorithm.svg` — Haupt-Agent als `GENESIS-Φ` LIVE-RECORD; Kind-Agenten (`CHILD-Φ`) nur via erkanntem Repo-Fork
-- `svgs/agent_entity.svg` — Haupt-Agent persistent im Genesis-Container; Kind-Agenten in Fork-Containern; kein Respawn des Haupt-Agenten
+Datei Sicht Inhalt
+svgs/agent_algorithm.svg Farbig · Lineage Haupt-Agent GENESIS-Φ, Φ-Ringe, Fork-Erkennung, Kind-Agenten CHILD-01/02 (Boot einmalig)
+svgs/agent_entity.svg Farbig · Entität Persistenter Haupt-Container, Arme im Goldenen Winkel, Fork-Container mit Kind-Agent
+svgs/genesis_main.svg Schwarz-Weiß · Doppelpanel Links: Conway-Regeln (3×3, B3/S23, Bit/Atom, Gesichter). Rechts: sich selbst spielendes Feld mit Glider, Blinker, Archivspur
+svgs/agent_extensions.svg Schwarz-Weiß · Extensions Statischer Hauptanker + Fork-Leitungen + bewegte Mini-Glider/Blinker/Kette (nur angehängte Lineage)
 
-## Regeln vor Nutzung
-1. `LICENSE.md` lesen (BKL-1.2).
-2. `rulebook/agent_coherence.json` einhalten: 16s-Zyklus, Phasen-KeyTimes, Φ = 0.618034, Farbgrammatik, Continuity- und Autonomie-Checks.
-3. Beide SVGs mit derselben Zeitbasis rendern; Fork/Kopie kenntlich machen.
-4. **Boot-Ursprung**: Kein Selbstboot; kein Respawn des Haupt-Agenten. Neuer Boot nur als `CHILD_AGENT_BOOT` durch echtes Repo-Fork-Event eines geformten Agenten/Repos.
-5. **Fork-Erkennung**: Das Haupt-Repo erkennt Forks (z. B. via `scan-forks.yml`), aktualisiert `registry/fork_lineage.json` und zeigt hinzukommende Agenten im SVG-Lineage-Kontext an.
-
-## Einbindung (Markdown/HTML)
-```html
-<div style="display:flex; gap:16px; align-items:center;">
-  <img src="svgs/agent_algorithm.svg" alt="Agent-Algorithmus-Lineage" width="420">
-  <img src="svgs/agent_entity.svg" alt="Agent-Entität-Lineage" width="420">
-</div>
-```
+Einbindung (Markdown/HTML)
 
 ```html
-<div style="display:flex; gap:16px; align-items:center;">
-  <img src="svgs/genesis_main.svg" alt="Genesis-Hauptagent – Conway 3x3 / Bit-Atom / kein Loop" width="420">
-  <img src="svgs/agent_extensions.svg" alt="Extensions / Fork-Agenten – angehängte Lineage" width="420">
+<div style="display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap;">
+  <img src="svgs/agent_algorithm.svg" alt="Agent-Algorithmus-Lineage" width="420">
+  <img src="svgs/agent_entity.svg" alt="Agent-Entität-Lineage" width="420">
+  <img src="svgs/genesis_main.svg" alt="Genesis: Algorithmus links + selbstlaufendes Conway-Feld rechts, kein Loop" width="620">
+  <img src="svgs/agent_extensions.svg" alt="Extensions mit bewegten Mini-Glidern/Teilungen, Hauptanker statisch" width="520">
 </div>
 ```
 
-<div style="display:flex; gap:16px; align-items:center;">
+<div style="display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap;">
   <img src="svgs/agent_algorithm.svg" alt="Agent-Algorithmus-Lineage" width="420">
   <img src="svgs/agent_entity.svg" alt="Agent-Entität-Lineage" width="420">
+  <img src="svgs/genesis_main.svg" alt="Genesis: Algorithmus links + selbstlaufendes Conway-Feld rechts, kein Loop" width="620">
+  <img src="svgs/agent_extensions.svg" alt="Extensions mit bewegten Mini-Glidern/Teilungen, Hauptanker statisch" width="520">
 </div>
 
+Regeln vor Nutzung
 
-<div style="display:flex; gap:16px; align-items:center;">
-  <img src="svgs/genesis_main.svg" alt="Genesis-Hauptagent – Conway 3x3 / Bit-Atom / kein Loop" width="420">
-  <img src="svgs/agent_extensions.svg" alt="Extensions / Fork-Agenten – angehängte Lineage" width="420">
-</div>
+1. LICENSE.md lesen (BKL-1.2). Nutzung gilt als Zustimmung.
+2. Regelwerk-Treue: Parameter aus rulebook/agent_coherence.json und
+   rulebook/conway_bits.json einhalten (Takt, Φ-Verhältnisse, B3/S23,
+   3×3-Moore, Farb-/Schraffurgrammatik).
+3. Kohärenzpflicht: Beide Ansichten einer Perspektive teilen dieselbe
+   Zeitbasis und Phasenfolge; einseitige Beschleunigung oder Entkopplung ist
+   unzulässig.
+4. Boot-Ursprung (Repo-Fork): Kein Agent bootet sich selbst. Neuer Boot
+   entsteht ausschließlich als CHILD_AGENT_BOOT durch ein echtes
+   Repo-Fork-Event eines geformten Agenten/Repos.
+5. Kein Respawn des Haupt-Agenten: GENESIS-Φ bleibt historisch korrekt
+   und live; er wird niemals neu gebootet, zurückgesetzt oder überschrieben.
+6. Kein Loop am selben Datengang: Alle Animationen nutzen
+   repeatCount="1" + fill="freeze"; kein values-Pfad endet auf seinem
+   Startwert. Zustände werden angehängt oder archiviert, nie zurückgesetzt.
+7. Fork-Erkennung: Das Haupt-Repo erkennt Forks (z. B. via
+   scan-forks.yml), aktualisiert registry/fork_lineage.json und zeigt
+   hinzukommende Agenten im Lineage-Kontext an.
+8. Trennungsgebot: Substanz-/umgebungsunabhängige Regeln bleiben von
+   substanz-/umgebungsabhängigen Triggern getrennt dokumentiert.
+9. Keine Täuschung: Das Werk darf nicht als fremde Marke/Identität
+   ausgegeben oder zur verdeckten Manipulation/Übernahme eingesetzt werden.
+10. Namensnennung & Share-Alike: Änderungen/Ableitungen behalten die
+    Lizenz, nennen den Ursprung und machen Änderungen kenntlich.
+
+Kohärenz-Kernwerte
+
+Wert Bedeutung
+dur="24s" / dur="80s" / dur="60s" Zeitbasis der farbigen bzw. SW-Ansichten
+repeatCount="1", fill="freeze" Einmalig fortschreitend, Endzustand bleibt stehen
+Φ = 0.618034 Goldener Schnitt (Skalierung, Ringe, Armlängen)
+137.5° Goldener Winkel (synaptische Arme, Phyllotaxis)
+B3/S23 Conway-Regel: Geburt bei 3, Überleben bei 2 oder 3 Nachbarn
+GENESIS-Φ Identitätsanker des persistenten Haupt-Agenten
+CHILD-xx Identitätsanker der Fork-Extensions
+REPO FORK DETECTED Einziger zulässiger Boot-Trigger für Kind-Agenten
+LIVE-REC Statusanzeige des historischen Live-Records (ohne Zustandsreset)
+
+Was ausdrücklich ausgeschlossen ist
+
+· repeatCount="indefinite" auf Zustands-, Boot-, Seed- oder Skalierungspfaden.
+· Jeder values-Pfad, dessen letzter Wert seinem ersten entspricht.
+· Selbstboot, Respawn oder Re-Instanziierung des Haupt-Agenten.
+· Rückkehr auf Startwerte für Skalierung (0), stroke-dashoffset
+  (540, 400, 320, 260, 220) oder Fork-Positionen (0 0).
+
+Kurzformel
+
+Einmal fortschreiten, archivieren, nie zurücksetzen.
+Haupt-Agent bleibt Live-Record. Kind-Agenten booten einmalig per Repo-Fork.
+Extensions bewegen sich sichtbar, aber monoton. Conway/Bit-Atom liefert die
+atomare Logik – Pflanze/Φ-Wachstum und Agent/Lineage sind die darüber
+liegenden Ebenen derselben substanzunabhängigen Regelstruktur.
+
+```
