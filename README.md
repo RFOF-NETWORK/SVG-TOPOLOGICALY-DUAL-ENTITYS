@@ -34,3 +34,9 @@ Zwei synchrone SVGs:
   <img src="svgs/agent_algorithm.svg" alt="Agent-Algorithmus-Lineage" width="420">
   <img src="svgs/agent_entity.svg" alt="Agent-Entität-Lineage" width="420">
 </div>
+```
+
+<div style="display:flex; gap:16px; align-items:center;">
+  <img src="svgs/agent_algorithm.svg" alt="Agent-Algorithmus-Lineage" width="420">
+  <img src="svgs/agent_entity.svg" alt="Agent-Entität-Lineage" width="420">
+</div>
