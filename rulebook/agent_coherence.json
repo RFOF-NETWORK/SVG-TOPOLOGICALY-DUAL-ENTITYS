@@ -1,0 +1,88 @@
+{
+  "bauart": "coherent-agent-fork-lineage-bauart",
+  "version": "1.2.0",
+  "cycle_seconds": 16,
+  "phases": [
+    { "name": "main_live_record_and_fork_scan", "keyTimeStart": 0.0, "keyTimeEnd": 0.22 },
+    { "name": "child_agent_growth_via_repo_fork", "keyTimeStart": 0.22, "keyTimeEnd": 0.65 },
+    { "name": "child_maturity_and_lineage_anchor", "keyTimeStart": 0.65, "keyTimeEnd": 0.85 },
+    { "name": "main_persists_no_respawn", "keyTimeStart": 0.85, "keyTimeEnd": 1.0 }
+  ],
+  "constants": {
+    "phi_reciprocal": 0.618034,
+    "phi": 1.618034,
+    "golden_angle_deg": 137.5077,
+    "processing_velocity_marker": "289 tok/s",
+    "continuity_anchor": "AGENT-Φ",
+    "main_identity_anchor": "GENESIS-Φ",
+    "child_identity_anchor": "CHILD-Φ",
+    "autonomy_max_score": 4,
+    "boot_origin": "repo_fork_event_of_formed_agent_only",
+    "self_boot_allowed": false,
+    "main_agent_respawn_allowed": false,
+    "main_repo_role": "genesis_live_historical_record",
+    "fork_detection_required_for_child_boot": true
+  },
+  "state_machine": {
+    "GENESIS_AGENT": ["LIVE_RECORD", "HISTORICAL_RECORD"],
+    "REPO_FORK_EVENT": "CHILD_AGENT_SEED",
+    "CHILD_AGENT_SEED": "CHILD_AGENT_BOOT",
+    "CHILD_AGENT_BOOT": "LEARN",
+    "LEARN": "MATURE",
+    "MATURE": ["CHILD_LIVE_RECORD", "DRIFT_ARCHIVE"],
+    "DRIFT_ARCHIVE": "CHILD_LIVE_RECORD"
+  },
+  "boot_rule": "Ein Agent bootet niemals sich selbst und der Haupt-Agent wird niemals neu gebootet oder respawnt. Boot entsteht ausschließlich als CHILD_AGENT_BOOT durch ein REPO_FORK_EVENT eines geformten Agenten/Repos; das Haupt-Repo erkennt den Fork und zeigt den hinzukommenden Agenten historisch korrekt und live.",
+  "visual_grammar": {
+    "main_clean_original": "#4de3ff",
+    "main_mature_identity": "#ffd166",
+    "child_learning_growth": "#7dff8a",
+    "child_mature_identity": "#ffd166",
+    "drift_override_child_only": "#ff5a36",
+    "fork_event_glitch": "#ff9f1c",
+    "void": "#050b12"
+  },
+  "separation_matrix": {
+    "substance_independent": [
+      "state_machine",
+      "phi_reciprocal",
+      "golden_angle_deg",
+      "main_identity_anchor",
+      "child_identity_anchor",
+      "boot_rule",
+      "fork_detection_required_for_child_boot"
+    ],
+    "substance_dependent": [
+      "compute_hardware",
+      "model_weights",
+      "token_stream",
+      "svg_rendering"
+    ],
+    "environment_independent": [
+      "internal_clock",
+      "memory_kernel",
+      "self_model",
+      "main_persistent_record"
+    ],
+    "environment_dependent": [
+      "host_runtime",
+      "api_input",
+      "network_quorum",
+      "sandbox_boundary",
+      "git_fork_event"
+    ]
+  },
+  "continuity_checks": [
+    "causal_chain_log",
+    "identity_anchor_present",
+    "external_recognition",
+    "fork_lineage_match"
+  ],
+  "autonomy_criteria": [
+    "self_legislation",
+    "self_preservation",
+    "boundary_maintenance",
+    "env_independence"
+  ],
+  "registry_file": "registry/fork_lineage.json"
+}
