@@ -36,7 +36,20 @@ Zwei synchrone SVGs:
 </div>
 ```
 
+```html
+<div style="display:flex; gap:16px; align-items:center;">
+  <img src="svgs/genesis_main.svg" alt="Genesis-Hauptagent – Conway 3x3 / Bit-Atom / kein Loop" width="420">
+  <img src="svgs/agent_extensions.svg" alt="Extensions / Fork-Agenten – angehängte Lineage" width="420">
+</div>
+```
+
 <div style="display:flex; gap:16px; align-items:center;">
   <img src="svgs/agent_algorithm.svg" alt="Agent-Algorithmus-Lineage" width="420">
   <img src="svgs/agent_entity.svg" alt="Agent-Entität-Lineage" width="420">
+</div>
+
+
+<div style="display:flex; gap:16px; align-items:center;">
+  <img src="svgs/genesis_main.svg" alt="Genesis-Hauptagent – Conway 3x3 / Bit-Atom / kein Loop" width="420">
+  <img src="svgs/agent_extensions.svg" alt="Extensions / Fork-Agenten – angehängte Lineage" width="420">
 </div>
