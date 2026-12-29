@@ -110,6 +110,13 @@ liegenden Ebenen derselben substanzunabhängigen Regelstruktur.
 
 <div style="display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap;">
   <img src="svgs/agent_all_patterns_final.svg"
-       alt="Finales Mono-Pixel-Zoo-SVG: Pulsar, Pentadecathlon, 3-Linien-Blinker, Gosper Glider Gun, Glider/LWSS-Flotte, R-Pentomino, Puffer-Asche – alle gleichzeitig auf Schwarz, 4×4-px-Zellen, einmalig fortschreitend"
+       alt="Finales Mono-Pixel-SVG: ausschließlich aus den vier bestehenden SVGs gesponnene Algorithmen – GENESIS-Φ/Phyllotaxis/Φ-Arme, 3×3-Bit-Regelzustände, Glider + Archivspur, Blinker, EXT-01 Mini-Glider, EXT-02 Kern, EXT-03 4er-Kette, CHILD-01/02 Fork-Knoten; 1 Zelle = 4×4 px; schwarz; einmalig fortschreitend, kein Reset"
        width="900">
 </div>
+
+> **Nur gesponnene Derivate:** Das fünfte SVG zeigt ausschließlich die aus
+> `agent_algorithm.svg`, `agent_entity.svg`, `genesis_main.svg` und
+> `agent_extensions.svg` abgeleiteten Muster (GENESIS-Φ/Phyllotaxis/Φ-Arme,
+> 3×3-Regelzustände, Glider, Blinker, EXT-01/02/03, CHILD-01/02,
+> Archivspur). Fremde Conway-Muster wie Gosper Glider Gun, Pentadecathlon,
+> R-Pentomino, LWSS oder Puffer sind ausdrücklich nicht enthalten.
