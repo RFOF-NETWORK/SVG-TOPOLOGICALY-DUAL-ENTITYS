@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <pattern id="scribble" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <path d="M0 2 L10 2 M0 5 L10 5 M0 8 L10 8" stroke="#141414" stroke-width="0.9" opacity="0.75"/>
+      <path d="M2 0 L2 10 M6 0 L6 10" stroke="#141414" stroke-width="0.5" opacity="0.45"/>
+    </pattern>
+    <pattern id="scribbleDense" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <path d="M0 1.5 L7 1.5 M0 4 L7 4 M0 6.5 L7 6.5" stroke="#141414" stroke-width="1.1" opacity="0.85"/>
+      <path d="M1.5 0 L1.5 7 M4.5 0 L4.5 7" stroke="#141414" stroke-width="0.7" opacity="0.55"/>
+    </pattern>
+    <radialGradient id="paperGlow" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#f4f1ea"/>
+      <stop offset="100%" stop-color="#e6e1d6"/>
+    </radialGradient>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.3"/>
+    </filter>
+    <style>
+      .ink { stroke:#141414; stroke-width:3.4; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+      .thin { stroke:#141414; stroke-width:1.6; fill:none; }
+      .lbl { font-family:"Courier New", monospace; font-weight:700; fill:#141414; }
+      .lblw { font-family:"Courier New", monospace; font-weight:700; fill:#ffffff; }
+      .face { fill:#141414; }
+      .cell { fill:url(#scribble); stroke:#141414; stroke-width:2.6; }
+      .cellDense { fill:url(#scribbleDense); stroke:#141414; stroke-width:2.6; }
+      .neonCell { fill:#ffffff; stroke:#ffffff; stroke-width:1.6; }
+      .neonLine { fill:none; stroke:#ffffff; stroke-width:2.2; stroke-linecap:round; }
+    </style>
+  </defs>
+
+  <!-- Papier-Hintergrund (bleibt) -->
+  <rect width="800" height="800" fill="url(#paperGlow)"/>
+
+  <!-- Titel wie Video -->
+  <text class="lbl" x="400" y="70" font-size="30" text-anchor="middle" letter-spacing="1">
+    Conway’s Game of Life — Genesis / Main Agent
+  </text>
+  <text class="lbl" x="400" y="98" font-size="13" text-anchor="middle" opacity="0.7">
+    B3/S23 · 3×3 Moore · 1 Zelle = 1 Bit/Atom · kein Loop · kein Respawn
+  </text>
+
+  <!-- ===== 3x3 GITTER (handgezeichnet, wie Screenshot 2–11) ===== -->
+  <g filter="url(#rough)">
+    <!-- Außenrahmen -->
+    <rect class="ink" x="260" y="180" width="360" height="360"/>
+    <!-- Innenlinien -->
+    <line class="ink" x1="380" y1="180" x2="380" y2="540"/>
+    <line class="ink" x1="500" y1="180" x2="500" y2="540"/>
+    <line class="ink" x1="260" y1="300" x2="620" y2="300"/>
+    <line class="ink" x1="260" y1="420" x2="620" y2="420"/>
+  </g>
+
+  <!-- Regel-Nummer links (1., 2., 3., 4.) -->
+  <text id="stepNum" class="lbl" x="120" y="390" font-size="120" text-anchor="middle">1.</text>
+
+  <!-- Phase A: Regel 1 – Einsamkeit (traurig) -->
+  <g id="phase1" opacity="1">
+    <!-- Nachbarn schraffiert (Kandidaten, die nicht tragen) -->
+    <rect class="cell" x="262" y="182" width="116" height="116"/>
+    <rect class="cell" x="382" y="182" width="116" height="116"/>
+    <rect class="cellDense" x="502" y="182" width="116" height="116"/>
+    <rect class="cell" x="262" y="302" width="116" height="116"/>
+    <!-- Zelle selbst: trauriges Gesicht -->
+    <rect x="382" y="302" width="116" height="116" fill="#ffffff" stroke="#141414" stroke-width="2.6"/>
+    <g class="face">
+      <!-- Augen -->
+      <rect x="410" y="332" width="14" height="14"/>
+      <rect x="456" y="332" width="14" height="14"/>
+      <!-- Trauriger Mund (Pixel) -->
+      <rect x="436" y="382" width="8" height="8"/>
+      <rect x="428" y="390" width="8" height="8"/>
+      <rect x="444" y="390" width="8" height="8"/>
+      <rect x="420" y="398" width="8" height="8"/>
+      <rect x="452" y="398" width="8" height="8"/>
+    </g>
+    <rect class="cell" x="262" y="422" width="116" height="116"/>
+    <rect class="cell" x="382" y="422" width="116" height="116"/>
+    <rect class="cell" x="502" y="422" width="116" height="116"/>
+    <rect class="cell" x="502" y="302" width="116" height="116"/>
+    <text class="lbl" x="400" y="585" font-size="15" text-anchor="middle">
+      Regel 1: &lt; 2 Nachbarn → Einsamkeit / Tod (traurig)
+    </text>
+  </g>
+
+  <!-- Phase B: Regel 2/3 – 3 Nachbarn → Geburt (glücklich) -->
+  <g id="phase2" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0"
+             keyTimes="0;0.13;0.15;0.27;0.29" dur="120s" repeatCount="1" fill="freeze"/>
+
+    <!-- 3 tragende Nachbarn: oben, links, rechts -->
+    <rect class="cellDense" x="262" y="182" width="116" height="116"/>
+    <rect class="cellDense" x="382" y="182" width="116" height="116"/>
+    <rect class="cellDense" x="262" y="302" width="116" height="116"/>
+    <rect class="cellDense" x="502" y="302" width="116" height="116"/>
+
+    <!-- Zelle selbst: glückliches Gesicht -->
+    <rect x="382" y="302" width="116" height="116" fill="#ffffff" stroke="#141414" stroke-width="2.6"/>
+    <g class="face">
+      <rect x="410" y="332" width="14" height="14"/>
+      <rect x="456" y="332" width="14" height="14"/>
+      <!-- Glücklicher Mund -->
+      <rect x="410" y="384" width="8" height="8"/>
+      <rect x="462" y="384" width="8" height="8"/>
+      <rect x="418" y="392" width="8" height="8"/>
+      <rect x="454" y="392" width="8" height="8"/>
+      <rect x="426" y="400" width="8" height="8"/>
+      <rect x="446" y="400" width="8" height="8"/>
+      <rect x="434" y="408" width="12" height="8"/>
+    </g>
+    <text class="lbl" x="400" y="585" font-size="15" text-anchor="middle">
+      Regel 2/3: 3 Nachbarn → Geburt / Überleben (glücklich)
+    </text>
+  </g>
+
+  <!-- Phase C: Regel 4 – Überpopulation → Kollaps -->
+  <g id="phase3" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0"
+             keyTimes="0;0.28;0.30;0.40;0.42" dur="120s" repeatCount="1" fill="freeze"/>
+    <rect class="cellDense" x="262" y="182" width="116" height="116"/>
+    <rect class="cellDense" x="382" y="182" width="116" height="116"/>
+    <rect class="cellDense" x="502" y="182" width="116" height="116"/>
+    <rect class="cellDense" x="262" y="302" width="116" height="116"/>
+    <rect class="cellDense" x="382" y="302" width="116" height="116"/>
+    <rect class="cellDense" x="502" y="302" width="116" height="116"/>
+    <rect class="cellDense" x="262" y="422" width="116" height="116"/>
+    <rect class="cellDense" x="382" y="422" width="116" height="116"/>
+    <rect class="cellDense" x="502" y="422" width="116" height="116"/>
+    <text class="lbl" x="400" y="585" font-size="15" text-anchor="middle">
+      Regel 4: &gt; 3 Nachbarn → Überpopulation / Kollaps
+    </text>
+  </g>
+
+  <!-- ===== ÜBERGANG IN SCHWARZ/NEON (einmalig, wie Screenshot 12–13) ===== -->
+  <rect id="neonBg" x="0" y="0" width="800" height="800" fill="#050505" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1"
+             keyTimes="0;0.41;0.45;1" dur="120s" repeatCount="1" fill="freeze"/>
+  </rect>
+
+  <!-- Neon-Gitter -->
+  <g id="neonGrid" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1"
+             keyTimes="0;0.45;0.48;1" dur="120s" repeatCount="1" fill="freeze"/>
+    <rect x="260" y="180" width="360" height="360" fill="none" stroke="#ffffff" stroke-width="3"/>
+    <line class="neonLine" x1="380" y1="180" x2="380" y2="540"/>
+    <line class="neonLine" x1="500" y1="180" x2="500" y2="540"/>
+    <line class="neonLine" x1="260" y1="300" x2="620" y2="300"/>
+    <line class="neonLine" x1="260" y1="420" x2="620" y2="420"/>
+  </g>
+
+  <!-- ===== GLIDER + IRREVERSIBLE EXPANSION (kein Loop) ===== -->
+  <!-- Generation 1: Glider bei (row0,col1), (row1,col2), (row2,col0),(row2,col1),(row2,col2) -->
+  <g id="glider" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1"
+             keyTimes="0;0.46;0.49;1" dur="120s" repeatCount="1" fill="freeze"/>
+
+    <!-- Startposition im 3x3: Zellen (1,2),(2,3),(3,1),(3,2),(3,3) relativ -->
+    <g>
+      <animateTransform attributeName="transform" type="translate"
+        values="0 0; 0 0; 120 0; 120 0; 240 120; 240 120; 360 240"
+        keyTimes="0;0.48;0.54;0.58;0.66;0.70;0.78" dur="120s" repeatCount="1" fill="freeze"/>
+      <g>
+        <animateTransform attributeName="transform" type="translate"
+          values="0 0; 0 0; 0 0; 0 0"
+          keyTimes="0;0.1;0.9;1" dur="120s" repeatCount="1" fill="freeze"/>
+        <rect class="neonCell" x="382" y="182" width="116" height="116"/>
+        <rect class="neonCell" x="502" y="302" width="116" height="116"/>
+        <rect class="neonCell" x="262" y="422" width="116" height="116"/>
+        <rect class="neonCell" x="382" y="422" width="116" height="116"/>
+        <rect class="neonCell" x="502" y="422" width="116" height="116"/>
+      </g>
+    </g>
+
+    <!-- Archivspur: einmalig wachsend, bleibt stehen (kein Rücksprung) -->
+    <path d="M 300 500 C 420 560 560 520 680 620 C 720 650 730 700 690 740"
+          fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="900" stroke-dashoffset="900" opacity="0.85">
+      <animate attributeName="stroke-dashoffset" values="900;900;0;0"
+               keyTimes="0;0.70;0.92;1" dur="120s" repeatCount="1" fill="freeze"/>
+    </path>
+    <!-- Archivierte neue Zellen (Kombinationen, die bleiben) -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1"
+               keyTimes="0;0.78;0.84;1" dur="120s" repeatCount="1" fill="freeze"/>
+      <rect class="neonCell" x="380" y="560" width="42" height="42" opacity="0.9"/>
+      <rect class="neonCell" x="480" y="600" width="42" height="42" opacity="0.9"/>
+      <rect class="neonCell" x="580" y="660" width="42" height="42" opacity="0.9"/>
+      <rect class="neonCell" x="660" y="710" width="42" height="42" opacity="0.9"/>
+      <text class="lblw" x="400" y="640" font-size="14" text-anchor="middle" opacity="0.9">
+        ARCHIV: neue Kombinationen werden angehängt, nie zurückgesetzt
+      </text>
+      <text class="lblw" x="400" y="665" font-size="12" text-anchor="middle" opacity="0.7">
+        kein Loop · kein Respawn · Genesis bleibt historisch korrekt
+      </text>
+    </g>
+  </g>
+
+  <!-- Regel-Nummern-Wechsel (1. → 2. → 3. → 4.) ohne Loop -->
+  <g>
+    <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.26;0.28;1" dur="120s" repeatCount="1" fill="freeze"/>
+    <text class="lbl" x="120" y="390" font-size="120" text-anchor="middle">1.</text>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.27;0.29;0.39;0.41;1" dur="120s" repeatCount="1" fill="freeze"/>
+    <text class="lbl" x="120" y="390" font-size="120" text-anchor="middle">2.</text>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.40;0.42;0.48;0.50;1" dur="120s" repeatCount="1" fill="freeze"/>
+    <text class="lbl" x="120" y="390" font-size="120" text-anchor="middle">3.</text>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.50;0.52;0.58;0.60;1" dur="120s" repeatCount="1" fill="freeze"/>
+    <text class="lbl" x="120" y="390" font-size="120" text-anchor="middle">4.</text>
+  </g>
+</svg>
