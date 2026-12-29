@@ -17,7 +17,6 @@
       .ink { stroke:#141414; stroke-width:2.8; fill:none; stroke-linecap:round; stroke-linejoin:round; }
       .lbl { font-family:"Courier New", monospace; font-weight:700; fill:#141414; }
       .cellS { fill:url(#scribExt); stroke:#141414; stroke-width:2; }
-      .cellW { fill:#141414; stroke:#141414; stroke-width:1.5; }
       .forkLine { fill:none; stroke:#141414; stroke-width:2; stroke-dasharray:6 5; }
     </style>
   </defs>
@@ -29,7 +28,7 @@
     Hauptanker GENESIS-Φ bleibt statisch · nur Fork-Extensions booten &amp; laufen · einmalig, kein Loop
   </text>
 
-  <!-- Hauptanker: passiv/statisch, kein Boot -->
+  <!-- Hauptanker: statisch -->
   <g transform="translate(60,240)" filter="url(#roughExt)">
     <rect class="ink" x="0" y="0" width="140" height="140" opacity="0.45"/>
     <line class="ink" x1="46.6" y1="0" x2="46.6" y2="140" opacity="0.45"/>
@@ -40,20 +39,20 @@
     <text class="lbl" x="70" y="181" font-size="10" text-anchor="middle" opacity="0.6">kein Respawn / kein Selbstboot</text>
   </g>
 
-  <!-- Fork-Leitungen (werden nacheinander gezogen, bleiben) -->
+  <!-- Fork-Leitungen: zeichnen einmal und bleiben -->
   <path class="forkLine" d="M 200 280 C 300 220 360 180 440 190" stroke-dasharray="320" stroke-dashoffset="320">
-    <animate attributeName="stroke-dashoffset" values="320;320;0;0" keyTimes="0;0.08;0.20;1" dur="60s" repeatCount="1" fill="freeze"/>
+    <animate attributeName="stroke-dashoffset" values="320;0;0" keyTimes="0;0.20;1" dur="60s" repeatCount="1" fill="freeze"/>
   </path>
   <path class="forkLine" d="M 200 310 C 320 310 380 310 440 310" stroke-dasharray="260" stroke-dashoffset="260">
-    <animate attributeName="stroke-dashoffset" values="260;260;0;0" keyTimes="0;0.32;0.44;1" dur="60s" repeatCount="1" fill="freeze"/>
+    <animate attributeName="stroke-dashoffset" values="260;0;0" keyTimes="0;0.44;1" dur="60s" repeatCount="1" fill="freeze"/>
   </path>
   <path class="forkLine" d="M 200 340 C 300 420 360 450 440 450" stroke-dasharray="320" stroke-dashoffset="320">
-    <animate attributeName="stroke-dashoffset" values="320;320;0;0" keyTimes="0;0.56;0.68;1" dur="60s" repeatCount="1" fill="freeze"/>
+    <animate attributeName="stroke-dashoffset" values="320;0;0" keyTimes="0;0.68;1" dur="60s" repeatCount="1" fill="freeze"/>
   </path>
 
-  <!-- ===== EXT-01 (oben rechts): Mini-Glider bewegt sich im 3x3 ===== -->
+  <!-- EXT-01: Glider wandert monoton, endet bei (180,-60), kehrt nie auf (0,0) zurück -->
   <g opacity="0">
-    <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.18;0.22;1" dur="60s" repeatCount="1" fill="freeze"/>
+    <animate attributeName="opacity" values="0;1;1" keyTimes="0;0.22;1" dur="60s" repeatCount="1" fill="freeze"/>
     <g filter="url(#roughExt)">
       <rect class="ink" x="450" y="110" width="180" height="180"/>
       <line class="ink" x1="510" y1="110" x2="510" y2="290"/>
@@ -63,16 +62,14 @@
     </g>
     <text class="lbl" x="540" y="306" font-size="11" text-anchor="middle">EXT-01 · Fork-Spross</text>
 
-    <!-- Schraffur-Nachbarn (Teilung bei 3) -->
     <rect class="cellS" x="452" y="112" width="56" height="56"/>
     <rect class="cellS" x="512" y="112" width="56" height="56"/>
     <rect class="cellS" x="452" y="172" width="56" height="56"/>
 
-    <!-- Bewegter Glider im Mini-Feld (translate-Schritte = Generationen) -->
     <g>
       <animateTransform attributeName="transform" type="translate"
-        values="0 0; 0 0; 60 60; 60 60; 120 0; 120 0; 60 -60; 60 -60; 0 0"
-        keyTimes="0;0.24;0.32;0.36;0.44;0.48;0.56;0.60;0.72"
+        values="0 0;60 60;60 60;120 0;120 0;180 -60;180 -60"
+        keyTimes="0;0.32;0.36;0.48;0.52;0.68;1"
         dur="60s" repeatCount="1" fill="freeze"/>
       <rect x="512" y="172" width="56" height="56" fill="#141414"/>
       <rect x="572" y="172" width="56" height="56" fill="#141414"/>
@@ -80,17 +77,16 @@
       <rect x="512" y="232" width="56" height="56" fill="#141414"/>
       <rect x="452" y="232" width="56" height="56" fill="#141414"/>
     </g>
-    <!-- Archivspur EXT-01 -->
     <g opacity="0">
-      <animate attributeName="opacity" values="0;0;0.75;0.75" keyTimes="0;0.68;0.76;1" dur="60s" repeatCount="1" fill="freeze"/>
+      <animate attributeName="opacity" values="0;0.75;0.75" keyTimes="0;0.76;1" dur="60s" repeatCount="1" fill="freeze"/>
       <rect x="572" y="172" width="56" height="56" fill="none" stroke="#141414" stroke-width="1.2" stroke-dasharray="4 4"/>
       <rect x="512" y="232" width="56" height="56" fill="none" stroke="#141414" stroke-width="1.2" stroke-dasharray="4 4"/>
     </g>
   </g>
 
-  <!-- ===== EXT-02 (Mitte rechts): Blinker + Glider ===== -->
+  <!-- EXT-02: bewegt sich monoton nach rechts/unten, endet bei (120,60), kein Rücklauf -->
   <g opacity="0">
-    <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.42;0.46;1" dur="60s" repeatCount="1" fill="freeze"/>
+    <animate attributeName="opacity" values="0;1;1" keyTimes="0;0.46;1" dur="60s" repeatCount="1" fill="freeze"/>
     <g filter="url(#roughExt)">
       <rect class="ink" x="450" y="300" width="180" height="180"/>
       <line class="ink" x1="510" y1="300" x2="510" y2="480"/>
@@ -100,49 +96,43 @@
     </g>
     <text class="lbl" x="540" y="496" font-size="11" text-anchor="middle">EXT-02 · Fork-Spross</text>
 
-    <!-- Blinker: horizontal/vertikal oszillierend -->
     <g>
       <rect x="512" y="362" width="56" height="56" fill="#141414"/>
       <rect x="572" y="362" width="56" height="56" fill="#141414"/>
       <rect x="452" y="422" width="56" height="56" fill="#141414"/>
     </g>
-    <!-- Bewegter Kern -->
     <g>
       <animateTransform attributeName="transform" type="translate"
-        values="0 0; 60 0; 60 60; 0 60; 0 0"
-        keyTimes="0;0.52;0.62;0.72;0.84"
+        values="0 0;60 0;60 60;120 60;120 60"
+        keyTimes="0;0.52;0.62;0.76;1"
         dur="60s" repeatCount="1" fill="freeze"/>
       <rect x="572" y="422" width="56" height="56" fill="none" stroke="#141414" stroke-width="2.4"/>
     </g>
   </g>
 
-  <!-- ===== EXT-03 (unten rechts): wachsende Kette ===== -->
+  <!-- EXT-03: Kette wächst monoton, bleibt vollständig -->
   <g opacity="0">
-    <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.66;0.70;1" dur="60s" repeatCount="1" fill="freeze"/>
+    <animate attributeName="opacity" values="0;1;1" keyTimes="0;0.70;1" dur="60s" repeatCount="1" fill="freeze"/>
     <g filter="url(#roughExt)">
       <rect class="ink" x="450" y="490" width="180" height="90"/>
     </g>
     <text class="lbl" x="540" y="596" font-size="11" text-anchor="middle">EXT-03 · Fork-Spross</text>
-    <!-- Kette wächst Zelle für Zelle, bewegt sich nach rechts -->
-    <g>
-      <rect x="452" y="492" width="44" height="44" fill="#141414" opacity="0">
-        <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.70;0.74;1" dur="60s" repeatCount="1" fill="freeze"/>
-      </rect>
-      <rect x="496" y="492" width="44" height="44" fill="#141414" opacity="0">
-        <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.74;0.78;1" dur="60s" repeatCount="1" fill="freeze"/>
-      </rect>
-      <rect x="540" y="492" width="44" height="44" fill="#141414" opacity="0">
-        <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.78;0.82;1" dur="60s" repeatCount="1" fill="freeze"/>
-      </rect>
-      <rect x="584" y="492" width="44" height="44" fill="#141414" opacity="0">
-        <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.82;0.86;1" dur="60s" repeatCount="1" fill="freeze"/>
-      </rect>
-    </g>
+    <rect x="452" y="492" width="44" height="44" fill="#141414" opacity="0">
+      <animate attributeName="opacity" values="0;1;1" keyTimes="0;0.74;1" dur="60s" repeatCount="1" fill="freeze"/>
+    </rect>
+    <rect x="496" y="492" width="44" height="44" fill="#141414" opacity="0">
+      <animate attributeName="opacity" values="0;1;1" keyTimes="0;0.78;1" dur="60s" repeatCount="1" fill="freeze"/>
+    </rect>
+    <rect x="540" y="492" width="44" height="44" fill="#141414" opacity="0">
+      <animate attributeName="opacity" values="0;1;1" keyTimes="0;0.82;1" dur="60s" repeatCount="1" fill="freeze"/>
+    </rect>
+    <rect x="584" y="492" width="44" height="44" fill="#141414" opacity="0">
+      <animate attributeName="opacity" values="0;1;1" keyTimes="0;0.86;1" dur="60s" repeatCount="1" fill="freeze"/>
+    </rect>
   </g>
 
-  <!-- Sync-/Archiv-Hinweis -->
   <g opacity="0">
-    <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.84;0.90;1" dur="60s" repeatCount="1" fill="freeze"/>
+    <animate attributeName="opacity" values="0;1;1" keyTimes="0;0.90;1" dur="60s" repeatCount="1" fill="freeze"/>
     <text class="lbl" x="540" y="590" font-size="11" text-anchor="middle">
       Fork-Lineage archiviert · Extensions bewegen sich, Hauptanker bleibt statisch
     </text>
