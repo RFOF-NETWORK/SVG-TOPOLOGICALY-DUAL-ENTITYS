@@ -1,19 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
   <defs>
-    <!-- Feines ARTE-artiges Pixelraster auf reinem Schwarz -->
+    <!-- Feines Pixelraster auf reinem Schwarz -->
     <pattern id="microGrid" width="5" height="5" patternUnits="userSpaceOnUse">
-      <path d="M 5 0 L 0 0 0 5" fill="none" stroke="#161616" stroke-width="0.7"/>
+      <path d="M 5 0 L 0 0 0 5" fill="none" stroke="#141414" stroke-width="0.7"/>
     </pattern>
     <pattern id="microGridMajor" width="25" height="25" patternUnits="userSpaceOnUse">
-      <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#242424" stroke-width="0.9"/>
+      <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#202020" stroke-width="0.9"/>
     </pattern>
     <style>
-      .px { fill:#ffffff; shape-rendering:crispEdges; }
-      .pxDim { fill:#bdbdbd; shape-rendering:crispEdges; }
-      .pxAsh { fill:#7a7a7a; shape-rendering:crispEdges; }
-      .bar { stroke:#ffffff; stroke-width:4; stroke-dasharray:4 1; shape-rendering:crispEdges; fill:none; }
-      .barDim { stroke:#8a8a8a; stroke-width:4; stroke-dasharray:4 1; shape-rendering:crispEdges; fill:none; }
-      .tag { font-family:"Courier New", monospace; font-weight:700; fill:#d0d0d0; letter-spacing:1px; }
+      .px      { fill:#ffffff; shape-rendering:crispEdges; }
+      .pxPhi   { fill:#ffd166; shape-rendering:crispEdges; }
+      .pxChild { fill:#7dff8a; shape-rendering:crispEdges; }
+      .pxAsh   { fill:#6f6f6f; shape-rendering:crispEdges; }
+      .pxDim   { fill:#bdbdbd; shape-rendering:crispEdges; }
+      .tag     { font-family:"Courier New", monospace; font-weight:700; fill:#bdbdbd; letter-spacing:1px; }
+      .forkPx  { fill:none; stroke:#ff9f1c; stroke-width:1.4; stroke-dasharray:4 3; shape-rendering:crispEdges; }
     </style>
   </defs>
 
@@ -22,343 +23,349 @@
   <rect width="1200" height="675" fill="url(#microGrid)"/>
   <rect width="1200" height="675" fill="url(#microGridMajor)"/>
 
-  <!-- Dezenter Titel / Anker ohne Fokusverlust -->
-  <text class="tag" x="30" y="34" font-size="11" opacity="0.65">
-    GENESIS-Φ · PIXEL ZOO · B3/S23 · 1 Zelle = 1 Pixel (4×4)
+  <!-- Dezenter Kopf, kein Fokusverlust -->
+  <text class="tag" x="28" y="32" font-size="11" opacity="0.6">
+    GENESIS-Φ · DERIVED PIXEL ALGOS (NUR AUS DEN 4 SVGS GESPONNEN) · 1 ZELLE = 4×4 PX · B3/S23
   </text>
-  <text class="tag" x="1170" y="34" font-size="10" text-anchor="end" opacity="0.45">
-    MONOCHROME · EINMALIG FORTSCHREITEND · KEIN RESET
+  <text class="tag" x="1172" y="32" font-size="10" text-anchor="end" opacity="0.45">
+    MONOCHROM · EINMALIG · ARCHIVIEREND · KEIN RESET
   </text>
 
   <!-- =========================================================
-       1) PULSAR (13×13 Zellen, 3 Phasen + Endphase)
-       Position: links oben, Skalierung 1 Zelle = 4px / Schritt 5px
+       A) GENESIS-Φ KERN + PHYLLOTAXIS (5 PUNKTE, 137.5°) + 4 Φ-ARME
+       Aus agent_algorithm.svg / agent_entity.svg
   ========================================================== -->
-  <g transform="translate(70,90)">
-    <!-- Phase 0 (Standard-Pulsar, einmalig am Start) -->
+  <g transform="translate(150,170)">
+    <!-- 4 synaptische Arme in Φ-Skalierung (80, 49, 30, 19 px) -->
+    <g class="pxPhi">
+      <!-- Arm 1: -137.5° -->
+      <g transform="rotate(-137.5)">
+        <g>
+          <animateTransform attributeName="transform" type="scale"
+            values="0.618;1;1" keyTimes="0;0.35;1" dur="24s" repeatCount="1" fill="freeze"/>
+          <rect x="-2" y="0" width="4" height="80" />
+          <rect x="-6" y="80" width="12" height="4" />
+        </g>
+      </g>
+      <!-- Arm 2: +137.5° (49px) -->
+      <g transform="rotate(137.5)">
+        <g>
+          <animateTransform attributeName="transform" type="scale"
+            values="0.382;0.618;0.618" keyTimes="0;0.40;1" dur="24s" repeatCount="1" fill="freeze"/>
+          <rect x="-2" y="0" width="4" height="49" />
+          <rect x="-6" y="49" width="12" height="4" />
+        </g>
+      </g>
+      <!-- Arm 3: -275° (30px) -->
+      <g transform="rotate(-275)">
+        <g>
+          <animateTransform attributeName="transform" type="scale"
+            values="0.236;0.382;0.382" keyTimes="0;0.45;1" dur="24s" repeatCount="1" fill="freeze"/>
+          <rect x="-2" y="0" width="4" height="30" />
+          <rect x="-6" y="30" width="12" height="4" />
+        </g>
+      </g>
+      <!-- Arm 4: +52.5° (19px) -->
+      <g transform="rotate(52.5)">
+        <g>
+          <animateTransform attributeName="transform" type="scale"
+            values="0;0.236;0.236" keyTimes="0;0.50;1" dur="24s" repeatCount="1" fill="freeze"/>
+          <rect x="-2" y="0" width="4" height="19" />
+          <rect x="-6" y="19" width="12" height="4" />
+        </g>
+      </g>
+    </g>
+
+    <!-- GENESIS-Φ Kern (5x5 Pixelblock) -->
+    <rect class="pxPhi" x="-10" y="-10" width="20" height="20"/>
+    <rect class="px" x="-4" y="-4" width="8" height="8"/>
+
+    <!-- Phyllotaxis-Punkte (Goldener Winkel, 5 Punkte) -->
+    <g class="pxPhi">
+      <rect x="-2" y="-48" width="4" height="4"/>
+      <rect x="42" y="-20" width="4" height="4"/>
+      <rect x="30" y="36" width="4" height="4"/>
+      <rect x="-30" y="36" width="4" height="4"/>
+      <rect x="-42" y="-20" width="4" height="4"/>
+    </g>
+
+    <!-- Φ-Label als Pixel-Hinweis -->
+    <text class="tag" x="0" y="70" font-size="9" text-anchor="middle" opacity="0.7">GENESIS-Φ · 1 : 0.618 : 0.382 : 0.236</text>
+
+    <!-- Goldener Winkel Markierung: einmal drehen, dann fixiert -->
     <g>
-      <animate attributeName="opacity" values="1;0;0;1;0;0"
-               keyTimes="0;0.12;0.24;0.36;0.48;0.60" dur="24s" repeatCount="1" fill="freeze"/>
-      <!-- 4 horizontale 3er-Balken oben/unten -->
-      <line class="bar" x1="10" y1="5" x2="24" y2="5"/>
-      <line class="bar" x1="40" y1="5" x2="54" y2="5"/>
-      <line class="bar" x1="10" y1="25" x2="24" y2="25"/>
-      <line class="bar" x1="40" y1="25" x2="54" y2="25"/>
-      <line class="bar" x1="10" y1="35" x2="24" y2="35"/>
-      <line class="bar" x1="40" y1="35" x2="54" y2="35"/>
-      <line class="bar" x1="10" y1="55" x2="24" y2="55"/>
-      <line class="bar" x1="40" y1="55" x2="54" y2="55"/>
-      <!-- 4 vertikale 3er-Balken -->
-      <line class="bar" x1="5" y1="10" x2="5" y2="24"/>
-      <line class="bar" x1="5" y1="40" x2="5" y2="54"/>
-      <line class="bar" x1="25" y1="10" x2="25" y2="24"/>
-      <line class="bar" x1="25" y1="40" x2="25" y2="54"/>
-      <line class="bar" x1="35" y1="10" x2="35" y2="24"/>
-      <line class="bar" x1="35" y1="40" x2="35" y2="54"/>
-      <line class="bar" x1="55" y1="10" x2="55" y2="24"/>
-      <line class="bar" x1="55" y1="40" x2="55" y2="54"/>
-    </g>
-
-    <!-- Phase 1 (expandiert/pulsiert) -->
-    <g opacity="0">
-      <animate attributeName="opacity" values="0;1;0;0;1;0;0"
-               keyTimes="0;0.12;0.24;0.36;0.48;0.60;1" dur="24s" repeatCount="1" fill="freeze"/>
-      <line class="bar" x1="10" y1="10" x2="24" y2="10"/>
-      <line class="bar" x1="40" y1="10" x2="54" y2="10"/>
-      <line class="bar" x1="10" y1="50" x2="24" y2="50"/>
-      <line class="bar" x1="40" y1="50" x2="54" y2="50"/>
-      <line class="bar" x1="10" y1="5" x2="10" y2="19"/>
-      <line class="bar" x1="54" y1="5" x2="54" y2="19"/>
-      <line class="bar" x1="10" y1="35" x2="10" y2="49"/>
-      <line class="bar" x1="54" y1="35" x2="54" y2="49"/>
-      <line class="bar" x1="20" y1="25" x2="34" y2="25"/>
-      <line class="bar" x1="30" y1="35" x2="44" y2="35"/>
-    </g>
-
-    <!-- Phase 2 (innere Ringe) -->
-    <g opacity="0">
-      <animate attributeName="opacity" values="0;0;1;0;0;1;0;0"
-               keyTimes="0;0.12;0.24;0.36;0.48;0.60;0.72;1" dur="24s" repeatCount="1" fill="freeze"/>
-      <rect class="px" x="15" y="15" width="4" height="4"/>
-      <rect class="px" x="45" y="15" width="4" height="4"/>
-      <rect class="px" x="15" y="45" width="4" height="4"/>
-      <rect class="px" x="45" y="45" width="4" height="4"/>
-      <rect class="px" x="25" y="25" width="4" height="4"/>
-      <rect class="px" x="35" y="25" width="4" height="4"/>
-      <rect class="px" x="25" y="35" width="4" height="4"/>
-      <rect class="px" x="35" y="35" width="4" height="4"/>
-    </g>
-
-    <!-- Endphase (archiviert, neuer Zustand, kein Rücksprung) -->
-    <g opacity="0">
-      <animate attributeName="opacity" values="0;0;0;0;0;0;1;1"
-               keyTimes="0;0.12;0.24;0.36;0.48;0.60;0.80;1" dur="24s" repeatCount="1" fill="freeze"/>
-      <line class="bar" x1="10" y1="5" x2="24" y2="5"/>
-      <line class="bar" x1="40" y1="5" x2="54" y2="5"/>
-      <line class="bar" x1="5" y1="10" x2="5" y2="24"/>
-      <line class="bar" x1="55" y1="10" x2="55" y2="24"/>
-      <rect class="px" x="25" y="25" width="4" height="4"/>
-      <rect class="px" x="35" y="25" width="4" height="4"/>
-      <rect class="px" x="25" y="35" width="4" height="4"/>
-      <rect class="px" x="35" y="35" width="4" height="4"/>
-      <line class="bar" x1="10" y1="50" x2="24" y2="50"/>
-      <line class="bar" x1="40" y1="50" x2="54" y2="50"/>
+      <animateTransform attributeName="transform" type="rotate"
+        values="0;137.5;275;275" keyTimes="0;0.35;0.75;1"
+        dur="24s" repeatCount="1" fill="freeze"/>
+      <rect class="px" x="-2" y="-66" width="4" height="4"/>
     </g>
   </g>
 
   <!-- =========================================================
-       2) PENTADECATHLON (10×3 Kreuz-Oszillator)
+       B) GENESIS 3×3 BIT/ATOM REGELZUSTÄNDE (aus genesis_main.svg)
+       Drei 3×3-Cluster: Einsamkeit → Geburt(3) → Überpopulation
+       1 Zelle = 4×4 px, Abstand 5px
   ========================================================== -->
-  <g transform="translate(430,95)">
-    <g>
-      <animate attributeName="opacity" values="1;0;0;1;0;0;1"
-               keyTimes="0;0.16;0.32;0.48;0.64;0.80;1" dur="24s" repeatCount="1" fill="freeze"/>
-      <!-- liegende Linie 10 Zellen -->
-      <line class="bar" x1="0" y1="5" x2="44" y2="5"/>
-      <rect class="px" x="10" y="0" width="4" height="4"/>
-      <rect class="px" x="10" y="10" width="4" height="4"/>
-      <rect class="px" x="15" y="0" width="4" height="4"/>
-      <rect class="px" x="15" y="10" width="4" height="4"/>
-      <rect class="px" x="20" y="0" width="4" height="4"/>
-      <rect class="px" x="20" y="10" width="4" height="4"/>
-      <rect class="px" x="25" y="0" width="4" height="4"/>
-      <rect class="px" x="25" y="10" width="4" height="4"/>
+  <!-- B1: Regel 1 – <2 Nachbarn (1 Zelle) -> erlischt/archiviert -->
+  <g transform="translate(380,120)">
+    <g class="px">
+      <rect x="10" y="10" width="4" height="4">
+        <animate attributeName="opacity" values="1;1;0.25;0.25"
+                 keyTimes="0;0.20;0.30;1" dur="24s" repeatCount="1" fill="freeze"/>
+      </rect>
+      <!-- Nachbarschafts-Kandidaten schraffur-/dim -->
+      <rect class="pxDim" x="5" y="5" width="4" height="4" opacity="0.35"/>
+      <rect class="pxDim" x="15" y="15" width="4" height="4" opacity="0.35"/>
     </g>
-    <g opacity="0">
-      <animate attributeName="opacity" values="0;1;0;0;1;0;0"
-               keyTimes="0;0.16;0.32;0.48;0.64;0.80;1" dur="24s" repeatCount="1" fill="freeze"/>
-      <!-- senkrechte Phase -->
-      <line class="bar" x1="20" y1="-20" x2="20" y2="30"/>
-      <rect class="px" x="15" y="0" width="4" height="4"/>
-      <rect class="px" x="15" y="10" width="4" height="4"/>
-      <rect class="px" x="25" y="0" width="4" height="4"/>
-      <rect class="px" x="25" y="10" width="4" height="4"/>
+    <text class="tag" x="10" y="34" font-size="8" text-anchor="middle" opacity="0.65">R1: &lt;2</text>
+  </g>
+
+  <!-- B2: Regel 2/3 – genau 3 Nachbarn -> Geburt (4 Zellen bleiben) -->
+  <g transform="translate(470,120)">
+    <g class="px">
+      <rect x="10" y="5" width="4" height="4"/>
+      <rect x="5" y="10" width="4" height="4"/>
+      <rect x="15" y="10" width="4" height="4"/>
+      <rect x="10" y="15" width="4" height="4"/>
+      <!-- einmalige Geburts-Markierung -->
+      <rect class="pxChild" x="10" y="10" width="4" height="4" opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1"
+                 keyTimes="0;0.22;0.34;1" dur="24s" repeatCount="1" fill="freeze"/>
+      </rect>
     </g>
+    <text class="tag" x="10" y="34" font-size="8" text-anchor="middle" opacity="0.65">R2/3: 3→GEBURT</text>
+  </g>
+
+  <!-- B3: Regel 4 – >3 Nachbarn (Überpopulation) -> Kollaps-Archiv -->
+  <g transform="translate(560,120)">
+    <g class="px">
+      <rect x="5" y="5" width="4" height="4">
+        <animate attributeName="opacity" values="1;1;0.2;0.2"
+                 keyTimes="0;0.20;0.32;1" dur="24s" repeatCount="1" fill="freeze"/>
+      </rect>
+      <rect x="10" y="5" width="4" height="4">
+        <animate attributeName="opacity" values="1;1;0.2;0.2"
+                 keyTimes="0;0.20;0.32;1" dur="24s" repeatCount="1" fill="freeze"/>
+      </rect>
+      <rect x="15" y="5" width="4" height="4">
+        <animate attributeName="opacity" values="1;1;0.2;0.2"
+                 keyTimes="0;0.20;0.32;1" dur="24s" repeatCount="1" fill="freeze"/>
+      </rect>
+      <rect x="5" y="10" width="4" height="4">
+        <animate attributeName="opacity" values="1;1;0.2;0.2"
+                 keyTimes="0;0.20;0.32;1" dur="24s" repeatCount="1" fill="freeze"/>
+      </rect>
+      <rect x="10" y="10" width="4" height="4">
+        <animate attributeName="opacity" values="1;1;0.2;0.2"
+                 keyTimes="0;0.20;0.32;1" dur="24s" repeatCount="1" fill="freeze"/>
+      </rect>
+      <rect x="15" y="10" width="4" height="4">
+        <animate attributeName="opacity" values="1;1;0.2;0.2"
+                 keyTimes="0;0.20;0.32;1" dur="24s" repeatCount="1" fill="freeze"/>
+      </rect>
+    </g>
+    <text class="tag" x="10" y="34" font-size="8" text-anchor="middle" opacity="0.65">R4: &gt;3</text>
   </g>
 
   <!-- =========================================================
-       3) DREI PARALLELE LINIEN / BLINKER-BANK (wie Screenshot 4)
+       C) GLIDER + ARCHIVSPUR (aus genesis_main.svg)
+       Läuft monoton diagonal, hinterlässt Archivpixel
   ========================================================== -->
-  <g transform="translate(70,260)">
+  <g transform="translate(750,150)">
+    <!-- Glider: 5 Pixel, wandert monoton nach oben rechts -->
     <g>
-      <animate attributeName="opacity" values="1;0;1;0;1"
-               keyTimes="0;0.20;0.40;0.60;0.80" dur="24s" repeatCount="1" fill="freeze"/>
-      <line class="bar" x1="0" y1="0" x2="54" y2="0"/>
-      <line class="bar" x1="0" y1="10" x2="54" y2="10"/>
-      <line class="bar" x1="0" y1="20" x2="54" y2="20"/>
-    </g>
-    <g opacity="0">
-      <animate attributeName="opacity" values="0;1;0;1;0"
-               keyTimes="0;0.20;0.40;0.60;0.80" dur="24s" repeatCount="1" fill="freeze"/>
-      <!-- gepulste 3er-Gruppen versetzt -->
-      <line class="bar" x1="10" y1="-5" x2="24" y2="-5"/>
-      <line class="bar" x1="30" y1="5" x2="44" y2="5"/>
-      <line class="bar" x1="10" y1="15" x2="24" y2="15"/>
-      <line class="bar" x1="30" y1="25" x2="44" y2="25"/>
-    </g>
-  </g>
-
-  <!-- =========================================================
-       4) GOSPER GLIDER GUN (36×9) + monoton wachsender Glider-Strom
-  ========================================================== -->
-  <g transform="translate(70,430)">
-    <!-- Gun-Körper (statisch mit feinem Puls) -->
-    <g>
-      <line class="bar" x1="0" y1="20" x2="24" y2="20"/>
-      <line class="bar" x1="65" y1="0" x2="69" y2="0"/>
-      <line class="bar" x1="70" y1="15" x2="74" y2="15"/>
-      <rect class="px" x="10" y="5" width="4" height="4"/>
-      <rect class="px" x="10" y="10" width="4" height="4"/>
+      <animateTransform attributeName="transform" type="translate"
+        values="0 0;0 0;25 -25;25 -25;50 -50;50 -50;75 -75;75 -75;100 -100;100 -100;125 -125;125 -125;150 -150;150 -150"
+        keyTimes="0;0.06;0.14;0.16;0.24;0.26;0.34;0.36;0.44;0.46;0.54;0.56;0.64;1"
+        dur="24s" repeatCount="1" fill="freeze"/>
+      <rect class="px" x="0" y="20" width="4" height="4"/>
+      <rect class="px" x="5" y="20" width="4" height="4"/>
+      <rect class="px" x="10" y="20" width="4" height="4"/>
       <rect class="px" x="10" y="15" width="4" height="4"/>
-      <rect class="px" x="25" y="5" width="4" height="4"/>
-      <rect class="px" x="25" y="10" width="4" height="4"/>
-      <rect class="px" x="25" y="15" width="4" height="4"/>
-      <rect class="px" x="50" y="0" width="4" height="4"/>
-      <rect class="px" x="50" y="5" width="4" height="4"/>
-      <rect class="px" x="50" y="10" width="4" height="4"/>
-      <rect class="px" x="55" y="0" width="4" height="4"/>
-      <rect class="px" x="55" y="5" width="4" height="4"/>
-      <rect class="px" x="55" y="10" width="4" height="4"/>
-      <rect class="px" x="65" y="25" width="4" height="4"/>
-      <rect class="px" x="70" y="25" width="4" height="4"/>
-      <rect class="px" x="70" y="30" width="4" height="4"/>
-      <rect class="px" x="75" y="25" width="4" height="4"/>
-      <rect class="px" x="75" y="30" width="4" height="4"/>
-      <rect class="px" x="75" y="35" width="4" height="4"/>
-      <rect class="px" x="85" y="15" width="4" height="4"/>
-      <rect class="px" x="85" y="20" width="4" height="4"/>
-      <rect class="px" x="85" y="25" width="4" height="4"/>
-      <rect class="px" x="90" y="15" width="4" height="4"/>
-      <rect class="px" x="90" y="20" width="4" height="4"/>
-      <rect class="px" x="90" y="25" width="4" height="4"/>
-      <rect class="px" x="95" y="20" width="4" height="4"/>
-    </g>
-
-    <!-- Emittierte Glider-Streams: wandern monoton nach rechts/unten, kein Rücksprung -->
-    <g>
-      <animateTransform attributeName="transform" type="translate"
-        values="0 0;0 0;40 40;40 40;80 80;80 80;120 120;120 120;160 160"
-        keyTimes="0;0.10;0.28;0.36;0.52;0.60;0.72;0.80;1"
-        dur="24s" repeatCount="1" fill="freeze"/>
-      <!-- Glider 1 -->
-      <rect class="px" x="105" y="20" width="4" height="4"/>
-      <rect class="px" x="110" y="20" width="4" height="4"/>
-      <rect class="px" x="115" y="20" width="4" height="4"/>
-      <rect class="px" x="115" y="15" width="4" height="4"/>
-      <rect class="px" x="110" y="10" width="4" height="4"/>
-    </g>
-
-    <g>
-      <animateTransform attributeName="transform" type="translate"
-        values="0 0;0 0;0 0;60 60;60 60;120 120;120 120;180 180;180 180;220 220"
-        keyTimes="0;0.20;0.32;0.46;0.54;0.66;0.74;0.84;0.92;1"
-        dur="24s" repeatCount="1" fill="freeze"/>
-      <!-- Glider 2 -->
-      <rect class="px" x="105" y="20" width="4" height="4"/>
-      <rect class="px" x="110" y="20" width="4" height="4"/>
-      <rect class="px" x="115" y="20" width="4" height="4"/>
-      <rect class="px" x="115" y="15" width="4" height="4"/>
-      <rect class="px" x="110" y="10" width="4" height="4"/>
-    </g>
-  </g>
-
-  <!-- =========================================================
-       5) GLIDER- & LWSS-FLOTTE (diagonal wie Screenshots 2,5,7,8)
-  ========================================================== -->
-  <g transform="translate(560,220)">
-    <g>
-      <animateTransform attributeName="transform" type="translate"
-        values="0 0;30 30;30 30;70 70;70 70;110 110;110 110;150 150"
-        keyTimes="0;0.18;0.26;0.44;0.52;0.68;0.76;1"
-        dur="24s" repeatCount="1" fill="freeze"/>
-      <!-- Glider A -->
-      <rect class="px" x="0" y="0" width="4" height="4"/>
-      <rect class="px" x="5" y="0" width="4" height="4"/>
-      <rect class="px" x="10" y="0" width="4" height="4"/>
-      <rect class="px" x="10" y="-5" width="4" height="4"/>
-      <rect class="px" x="5" y="-10" width="4" height="4"/>
-    </g>
-
-    <g>
-      <animateTransform attributeName="transform" type="translate"
-        values="0 0;0 0;40 0;40 0;80 0;80 0;120 0;120 0;160 0"
-        keyTimes="0;0.12;0.28;0.38;0.54;0.64;0.78;0.88;1"
-        dur="24s" repeatCount="1" fill="freeze"/>
-      <!-- LWSS (5×4) -->
-      <line class="bar" x1="0" y1="0" x2="14" y2="0"/>
-      <rect class="px" x="20" y="0" width="4" height="4"/>
-      <rect class="px" x="20" y="5" width="4" height="4"/>
-      <rect class="px" x="0" y="10" width="4" height="4"/>
-      <rect class="px" x="0" y="15" width="4" height="4"/>
-      <rect class="px" x="15" y="15" width="4" height="4"/>
-    </g>
-  </g>
-
-  <!-- =========================================================
-       6) R-PENTOMINO / CHAOS-CLUSTER (Methusalem, pulsiert unregelmäßig)
-  ========================================================== -->
-  <g transform="translate(720,360)">
-    <g>
-      <animate attributeName="opacity" values="1;0;1;0;1;0;1"
-               keyTimes="0;0.14;0.28;0.42;0.56;0.72;0.86" dur="24s" repeatCount="1" fill="freeze"/>
-      <!-- Start R-Pentomino -->
-      <line class="bar" x1="5" y1="0" x2="9" y2="0"/>
-      <line class="bar" x1="0" y1="5" x2="4" y2="5"/>
-      <line class="bar" x1="5" y1="5" x2="9" y2="5"/>
       <rect class="px" x="5" y="10" width="4" height="4"/>
     </g>
-    <g opacity="0">
-      <animate attributeName="opacity" values="0;1;0;1;0;1;0"
-               keyTimes="0;0.14;0.28;0.42;0.56;0.72;0.86" dur="24s" repeatCount="1" fill="freeze"/>
-      <!-- expandiertes Chaos -->
-      <rect class="px" x="15" y="-10" width="4" height="4"/>
-      <rect class="px" x="25" y="-5" width="4" height="4"/>
-      <rect class="px" x="20" y="5" width="4" height="4"/>
-      <rect class="px" x="30" y="10" width="4" height="4"/>
-      <rect class="px" x="10" y="15" width="4" height="4"/>
-      <rect class="px" x="35" y="0" width="4" height="4"/>
-      <rect class="px" x="40" y="15" width="4" height="4"/>
-      <rect class="px" x="15" y="25" width="4" height="4"/>
-      <rect class="px" x="-5" y="10" width="4" height="4"/>
-      <rect class="px" x="0" y="-10" width="4" height="4"/>
+    <!-- Archivspur: einmalig wachsend, bleibt -->
+    <g class="pxAsh" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.62;0.74;1" dur="24s" repeatCount="1" fill="freeze"/>
+      <rect x="0" y="30" width="4" height="4"/>
+      <rect x="15" y="20" width="4" height="4"/>
+      <rect x="30" y="10" width="4" height="4"/>
+      <rect x="45" y="0" width="4" height="4"/>
+      <rect x="60" y="-10" width="4" height="4"/>
+      <rect x="75" y="-20" width="4" height="4"/>
+      <rect x="90" y="-30" width="4" height="4"/>
+      <rect x="105" y="-40" width="4" height="4"/>
+      <rect x="120" y="-50" width="4" height="4"/>
+      <rect x="135" y="-60" width="4" height="4"/>
     </g>
-    <!-- Endarchiv -->
-    <g opacity="0">
-      <animate attributeName="opacity" values="0;0;0;0;0;0;1;1"
-               keyTimes="0;0.14;0.28;0.42;0.56;0.72;0.88;1" dur="24s" repeatCount="1" fill="freeze"/>
-      <rect class="px" x="-10" y="0" width="4" height="4"/>
-      <rect class="px" x="0" y="-15" width="4" height="4"/>
-      <rect class="px" x="20" y="-20" width="4" height="4"/>
-      <rect class="px" x="45" y="5" width="4" height="4"/>
-      <rect class="px" x="55" y="20" width="4" height="4"/>
-      <rect class="px" x="35" y="35" width="4" height="4"/>
-      <rect class="px" x="10" y="30" width="4" height="4"/>
-    </g>
+    <text class="tag" x="60" y="70" font-size="9" text-anchor="middle" opacity="0.7">GLIDER · ARCHIVSPUR</text>
   </g>
 
   <!-- =========================================================
-       7) PUFFER / SPACEFILLER / ARCHIV-ASCHE (wächst monoton)
+       D) BLINKER (aus genesis_main.svg)
+       Horizontal -> vertikal -> Archivabdruck (KEIN Rücklauf)
   ========================================================== -->
-  <g transform="translate(880,420)">
-    <g opacity="0">
-      <animate attributeName="opacity" values="0;1;1;1" keyTimes="0;0.25;0.55;1" dur="24s" repeatCount="1" fill="freeze"/>
-      <!-- Kopf-Block -->
-      <rect class="px" x="0" y="0" width="4" height="4"/>
-      <rect class="px" x="10" y="0" width="4" height="4"/>
-      <rect class="px" x="20" y="5" width="4" height="4"/>
-      <rect class="px" x="5" y="10" width="4" height="4"/>
-      <rect class="px" x="15" y="15" width="4" height="4"/>
-    </g>
-
-    <!-- Aschespur wächst von Generation zu Generation (kein Reset) -->
-    <g class="pxAsh" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.35;0.55;1" dur="24s" repeatCount="1" fill="freeze"/>
-      <rect x="-20" y="5" width="4" height="4"/><rect x="-30" y="10" width="4" height="4"/>
-      <rect x="-40" y="5" width="4" height="4"/><rect x="-50" y="15" width="4" height="4"/>
-      <rect x="-60" y="10" width="4" height="4"/><rect x="-70" y="20" width="4" height="4"/>
-    </g>
-    <g class="pxAsh" opacity="0">
-      <animate attributeName="opacity" values="0;0;0;1;1" keyTimes="0;0.50;0.65;0.80;1" dur="24s" repeatCount="1" fill="freeze"/>
-      <rect x="-80" y="15" width="4" height="4"/><rect x="-90" y="25" width="4" height="4"/>
-      <rect x="-100" y="20" width="4" height="4"/><rect x="-110" y="30" width="4" height="4"/>
-      <rect x="-120" y="25" width="4" height="4"/><rect x="-135" y="35" width="4" height="4"/>
-    </g>
-  </g>
-
-  <!-- =========================================================
-       8) ZWEI KLEINE T- / C- / R-PENTOMINO-ARCHIVE (wie Screenshot 8)
-  ========================================================== -->
-  <g transform="translate(310,500)">
+  <g transform="translate(180,330)">
+    <!-- Phase 1: horizontal -->
     <g>
-      <animateTransform attributeName="transform" type="translate"
-        values="0 0;20 20;20 20;40 40;40 40;60 60"
-        keyTimes="0;0.25;0.35;0.55;0.65;0.85" dur="24s" repeatCount="1" fill="freeze"/>
-      <rect class="px" x="0" y="0" width="4" height="4"/>
-      <rect class="px" x="5" y="0" width="4" height="4"/>
+      <animate attributeName="opacity" values="1;1;0.25;0.25"
+               keyTimes="0;0.22;0.36;1" dur="24s" repeatCount="1" fill="freeze"/>
       <rect class="px" x="0" y="5" width="4" height="4"/>
+      <rect class="px" x="5" y="5" width="4" height="4"/>
       <rect class="px" x="10" y="5" width="4" height="4"/>
     </g>
+    <!-- Phase 2: vertikal (einmalig), wird Archiv -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;1;1" keyTimes="0;0.38;1" dur="24s" repeatCount="1" fill="freeze"/>
+      <rect class="pxDim" x="5" y="0" width="4" height="4"/>
+      <rect class="pxDim" x="5" y="5" width="4" height="4"/>
+      <rect class="pxDim" x="5" y="10" width="4" height="4"/>
+    </g>
+    <text class="tag" x="10" y="30" font-size="8" text-anchor="middle" opacity="0.65">BLINKER</text>
+  </g>
+
+  <!-- =========================================================
+       E) EXT-01 (Mini-Glider im Fork-Feld, aus agent_extensions.svg)
+       Wandert monoton, kein Rücksprung auf 0 0
+  ========================================================== -->
+  <g transform="translate(350,300)">
+    <!-- Fork-Feld als 3×3-Pixelrahmen -->
+    <rect class="forkPx" x="0" y="0" width="30" height="30"/>
+    <text class="tag" x="15" y="42" font-size="8" text-anchor="middle" opacity="0.65">EXT-01</text>
+    <!-- 3 Nachbarn (Geburtsbasis) -->
+    <rect class="pxDim" x="5" y="5" width="4" height="4" opacity="0.6"/>
+    <rect class="pxDim" x="15" y="5" width="4" height="4" opacity="0.6"/>
+    <rect class="pxDim" x="5" y="15" width="4" height="4" opacity="0.6"/>
+    <!-- Mini-Glider: wandert monoton -->
     <g>
       <animateTransform attributeName="transform" type="translate"
-        values="0 0;0 0;30 -30;30 -30;60 -60;60 -60;90 -90"
-        keyTimes="0;0.18;0.38;0.48;0.66;0.78;1" dur="24s" repeatCount="1" fill="freeze"/>
-      <rect class="px" x="0" y="0" width="4" height="4"/>
-      <rect class="px" x="0" y="5" width="4" height="4"/>
-      <rect class="px" x="0" y="10" width="4" height="4"/>
-      <rect class="px" x="5" y="10" width="4" height="4"/>
+        values="0 0;0 0;10 10;10 10;20 0;20 0;30 -10;30 -10"
+        keyTimes="0;0.28;0.38;0.44;0.54;0.60;0.72;1"
+        dur="24s" repeatCount="1" fill="freeze"/>
+      <rect class="pxChild" x="10" y="10" width="4" height="4"/>
+      <rect class="pxChild" x="15" y="10" width="4" height="4"/>
+      <rect class="pxChild" x="15" y="15" width="4" height="4"/>
+      <rect class="pxChild" x="10" y="15" width="4" height="4"/>
+      <rect class="pxChild" x="5" y="15" width="4" height="4"/>
     </g>
   </g>
 
   <!-- =========================================================
-       9) FEINER PULS-DIAGNOSE-MARKER (kein Reset, nur Endanzeige)
+       F) EXT-02 (wandernder Kern, aus agent_extensions.svg)
+       Bewewegt sich monoton nach rechts/unten
+  ========================================================== -->
+  <g transform="translate(480,330)">
+    <rect class="forkPx" x="0" y="0" width="30" height="30"/>
+    <text class="tag" x="15" y="42" font-size="8" text-anchor="middle" opacity="0.65">EXT-02</text>
+    <!-- Statische Start-Bits -->
+    <rect class="pxDim" x="5" y="5" width="4" height="4"/>
+    <rect class="pxDim" x="15" y="5" width="4" height="4"/>
+    <rect class="pxDim" x="5" y="15" width="4" height="4"/>
+    <!-- Wandernder Kern -->
+    <g>
+      <animateTransform attributeName="transform" type="translate"
+        values="0 0;10 0;10 0;20 10;20 10;30 10;30 10"
+        keyTimes="0;0.36;0.44;0.58;0.66;0.82;1"
+        dur="24s" repeatCount="1" fill="freeze"/>
+      <rect class="pxChild" x="15" y="15" width="4" height="4"/>
+    </g>
+  </g>
+
+  <!-- =========================================================
+       G) EXT-03 (monoton wachsende 4er-Kette, aus agent_extensions.svg)
+       1 -> 2 -> 3 -> 4 Pixel, bleibt vollständig
+  ========================================================== -->
+  <g transform="translate(610,330)">
+    <rect class="forkPx" x="0" y="0" width="30" height="12"/>
+    <text class="tag" x="15" y="26" font-size="8" text-anchor="middle" opacity="0.65">EXT-03 KETTE</text>
+    <rect class="pxChild" x="3" y="4" width="4" height="4" opacity="0">
+      <animate attributeName="opacity" values="0;1;1" keyTimes="0;0.48;1" dur="24s" repeatCount="1" fill="freeze"/>
+    </rect>
+    <rect class="pxChild" x="10" y="4" width="4" height="4" opacity="0">
+      <animate attributeName="opacity" values="0;1;1" keyTimes="0;0.56;1" dur="24s" repeatCount="1" fill="freeze"/>
+    </rect>
+    <rect class="pxChild" x="17" y="4" width="4" height="4" opacity="0">
+      <animate attributeName="opacity" values="0;1;1" keyTimes="0;0.64;1" dur="24s" repeatCount="1" fill="freeze"/>
+    </rect>
+    <rect class="pxChild" x="24" y="4" width="4" height="4" opacity="0">
+      <animate attributeName="opacity" values="0;1;1" keyTimes="0;0.72;1" dur="24s" repeatCount="1" fill="freeze"/>
+    </rect>
+  </g>
+
+  <!-- =========================================================
+       H) CHILD-01 / CHILD-02 FORK-KNOTEN (aus agent_algorithm.svg)
+       Einmalig gebootet per Repo-Fork, bleiben als Φ-Knoten
+  ========================================================== -->
+  <!-- Fork-Leitung 1 zu CHILD-01 -->
+  <path class="forkPx" d="M 750 430 C 800 450 840 470 880 490"
+        stroke-dasharray="220" stroke-dashoffset="220">
+    <animate attributeName="stroke-dashoffset" values="220;0;0"
+             keyTimes="0;0.45;1" dur="24s" repeatCount="1" fill="freeze"/>
+  </path>
+  <g transform="translate(880,490)" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.46;0.56;1" dur="24s" repeatCount="1" fill="freeze"/>
+    <g>
+      <animateTransform attributeName="transform" type="scale"
+        values="0;0.618;1;1" keyTimes="0;0.50;0.68;1" dur="24s" repeatCount="1" fill="freeze"/>
+      <rect class="pxChild" x="-6" y="-6" width="12" height="12"/>
+      <rect class="px" x="-2" y="-2" width="4" height="4"/>
+    </g>
+    <text class="tag" x="0" y="24" font-size="8" text-anchor="middle" opacity="0.7">CHILD-01 · FORK</text>
+  </g>
+
+  <!-- Fork-Leitung 2 zu CHILD-02 -->
+  <path class="forkPx" d="M 720 380 C 760 320 800 280 850 240"
+        stroke-dasharray="200" stroke-dashoffset="200">
+    <animate attributeName="stroke-dashoffset" values="200;0;0"
+             keyTimes="0;0.62;1" dur="24s" repeatCount="1" fill="freeze"/>
+  </path>
+  <g transform="translate(850,240)" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.64;0.74;1" dur="24s" repeatCount="1" fill="freeze"/>
+    <g>
+      <animateTransform attributeName="transform" type="scale"
+        values="0;0.382;0.618;0.618" keyTimes="0;0.68;0.82;1" dur="24s" repeatCount="1" fill="freeze"/>
+      <rect class="pxChild" x="-6" y="-6" width="12" height="12"/>
+      <rect class="px" x="-2" y="-2" width="4" height="4"/>
+    </g>
+    <text class="tag" x="0" y="24" font-size="8" text-anchor="middle" opacity="0.7">CHILD-02 · FORK</text>
+  </g>
+
+  <!-- =========================================================
+       I) GEMEINSAME ARCHIVSPUR (aus genesis_main / extensions)
+       Einmalig wachsend, bleibt; zeigt Generationen-Endstand
+  ========================================================== -->
+  <g class="pxAsh" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.76;0.86;1" dur="24s" repeatCount="1" fill="freeze"/>
+    <!-- untere Archivlinie aus allen Endpunkten -->
+    <rect x="220" y="560" width="4" height="4"/>
+    <rect x="240" y="565" width="4" height="4"/>
+    <rect x="260" y="560" width="4" height="4"/>
+    <rect x="280" y="570" width="4" height="4"/>
+    <rect x="300" y="565" width="4" height="4"/>
+    <rect x="320" y="575" width="4" height="4"/>
+    <rect x="360" y="565" width="4" height="4"/>
+    <rect x="400" y="570" width="4" height="4"/>
+    <rect x="460" y="565" width="4" height="4"/>
+    <rect x="520" y="575" width="4" height="4"/>
+    <rect x="580" y="565" width="4" height="4"/>
+    <rect x="640" y="570" width="4" height="4"/>
+    <rect x="700" y="560" width="4" height="4"/>
+    <rect x="760" y="570" width="4" height="4"/>
+    <rect x="820" y="565" width="4" height="4"/>
+    <rect x="880" y="575" width="4" height="4"/>
+    <rect x="940" y="565" width="4" height="4"/>
+    <rect x="1000" y="570" width="4" height="4"/>
+  </g>
+
+  <!-- =========================================================
+       J) LIVE-REC LED (rein sichtbar, ohne Reset/Puls)
   ========================================================== -->
   <g>
-    <circle cx="1160" cy="640" r="3" fill="#ffffff" opacity="0.2">
-      <animate attributeName="opacity" values="0.2;1;1" keyTimes="0;0.12;1"
-               dur="24s" repeatCount="1" fill="freeze"/>
-    </circle>
-    <text class="tag" x="1150" y="644" font-size="9" text-anchor="end" opacity="0.55">
-      GEN-ARCHIVE FROZEN
+    <rect class="px" x="1160" y="640" width="4" height="4" opacity="0.25">
+      <animate attributeName="opacity" values="0.25;1;1" keyTimes="0;0.10;1" dur="24s" repeatCount="1" fill="freeze"/>
+    </rect>
+    <text class="tag" x="1150" y="644" font-size="9" text-anchor="end" opacity="0.6">
+      DERIVED ARCHIVE FROZEN · NO RESET
     </text>
   </g>
 </svg>
