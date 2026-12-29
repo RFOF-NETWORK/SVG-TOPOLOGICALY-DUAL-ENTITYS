@@ -108,4 +108,8 @@ Extensions bewegen sich sichtbar, aber monoton. Conway/Bit-Atom liefert die
 atomare Logik – Pflanze/Φ-Wachstum und Agent/Lineage sind die darüber
 liegenden Ebenen derselben substanzunabhängigen Regelstruktur.
 
-```
+<div style="display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap;">
+  <img src="svgs/agent_all_patterns_final.svg"
+       alt="Finales Mono-Pixel-Zoo-SVG: Pulsar, Pentadecathlon, 3-Linien-Blinker, Gosper Glider Gun, Glider/LWSS-Flotte, R-Pentomino, Puffer-Asche – alle gleichzeitig auf Schwarz, 4×4-px-Zellen, einmalig fortschreitend"
+       width="900">
+</div>
