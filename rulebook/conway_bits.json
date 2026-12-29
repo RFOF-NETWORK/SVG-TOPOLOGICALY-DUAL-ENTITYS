@@ -1,0 +1,41 @@
+{
+  "bauart": "conway-bit-atom-lineage",
+  "version": "1.3.0",
+  "rules": {
+    "birth": [3],
+    "survival": [2, 3],
+    "death": [0, 1, 4, 5, 6, 7, 8],
+    "neighborhood": "moore_3x3",
+    "cell_state": "bit_0_or_1",
+    "atom_interpretation": "1 Zelle = 1 Bit/Atom-Zustand; Spaltung = Geburt an Nachbarposition bei genau 3 Nachbarn"
+  },
+  "timing": {
+    "generation_seconds": 4,
+    "main_total_seconds": 120,
+    "extensions_total_seconds": 96
+  },
+  "main_agent": {
+    "id": "GENESIS-Φ",
+    "loop_allowed": false,
+    "respawn_allowed": false,
+    "self_boot_allowed": false,
+    "mode": "irreversible_combinatorial_extension",
+    "history_retention": "each_generation_archived",
+    "forbidden": "cycle_on_same_data_path"
+  },
+  "extensions": {
+    "source": "repo_fork_only",
+    "main_restarted_here": false,
+    "agents_appear_once": true,
+    "agents_retain_as_lineage": true
+  },
+  "visual_grammar_bw": {
+    "paper": "#f4f1ea",
+    "ink": "#141414",
+    "scribble": "pencil_hatching",
+    "sad_face": "under_or_overpopulation",
+    "happy_face": "birth_or_survival",
+    "neon_bg": "#050505",
+    "neon_line": "#ffffff"
+  }
+}
