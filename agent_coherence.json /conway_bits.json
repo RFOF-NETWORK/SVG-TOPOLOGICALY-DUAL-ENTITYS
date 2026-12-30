@@ -1,0 +1,18 @@
+"lineage_binding": {
+  "source_a": "svgs/agent_algorithm.svg",
+  "source_b": "svgs/agent_entity.svg",
+  "derived_views": [
+    "svgs/genesis_main.svg",
+    "svgs/agent_extensions.svg",
+    "svgs/agent_all_patterns_final.svg"
+  ],
+  "foreign_patterns_excluded": [
+    "gosper_glider_gun",
+    "pentadecathlon",
+    "r_pentomino",
+    "lwss",
+    "puffer_spacefiller"
+  ],
+  "method": "RFOF-NETWORK · CTC · Semantik-Axiome · PRAIAI",
+  "human_steering": "architektur_vorgabe; muster_auswahl; ausschluss_fremder_muster; monotonie_regel; iterative_korrektur"
+}
