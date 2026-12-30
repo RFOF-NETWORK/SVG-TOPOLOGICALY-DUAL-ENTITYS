@@ -1,0 +1,35 @@
+{
+  "main_repo": "coherent-agent-bauart",
+  "main_agent": {
+    "id": "GENESIS-Φ",
+    "status": "LIVE_HISTORICAL_RECORD",
+    "respawn_allowed": false,
+    "self_boot_allowed": false
+  },
+  "source_views": [
+    { "file": "svgs/agent_algorithm.svg", "role": "Source A · Algorithmus-Lineage" },
+    { "file": "svgs/agent_entity.svg",    "role": "Source B · Entitäts-/Container-Sicht" }
+  ],
+  "derived_views": [
+    {
+      "file": "svgs/genesis_main.svg",
+      "parents": ["svgs/agent_algorithm.svg", "svgs/agent_entity.svg"],
+      "derivation": "3×3-Regeln aus A + visuelles Feld/Container aus B",
+      "foreign_patterns_excluded": true
+    },
+    {
+      "file": "svgs/agent_extensions.svg",
+      "parents": ["svgs/agent_algorithm.svg", "svgs/agent_entity.svg"],
+      "derivation": "Fork/Child aus A + Fork-Container/Arme aus B; EXT-01/02/03",
+      "foreign_patterns_excluded": true
+    },
+    {
+      "file": "svgs/agent_all_patterns_final.svg",
+      "parents": ["svgs/agent_algorithm.svg", "svgs/agent_entity.svg"],
+      "derivation": "nur aus A+B gesponnene Muster; 1 Zelle = 4×4 px; kein Gosper/Pentadecathlon/R-Pentomino/LWSS/Puffer",
+      "foreign_patterns_excluded": true
+    }
+  ],
+  "fork_detection": { "enabled": true, "source": "git_repo_forks", "updates_svg_lineage": true },
+  "children": []
+}
