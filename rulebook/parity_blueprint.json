@@ -1,0 +1,57 @@
+{
+  "blueprint_id": "RFOF-PARITY-BLUEPRINT",
+  "version": "1.0.0",
+  "principle": "Bauplan <-> Programm: jede Bauplan-Aussage hat eine konkrete, menschlich gesteuerte Entsprechung im Artefakt.",
+  "human_steering": {
+    "method": ["RFOF-NETWORK", "CTC", "Semantik-Axiome", "PRAIAI"],
+    "prior_declaration": "Profil / datierter Nachweis",
+    "creative_decisions_per_step": [
+      "architektur_vorgabe",
+      "muster_auswahl",
+      "ausschluss_fremder_muster",
+      "kopplung_phi_bit_pixel",
+      "monotonie_freeze_regel",
+      "identitaetsanker_genesis_phi"
+    ]
+  },
+  "parity_levels": {
+    "level_1_axiom": "Semantische Regel (Text/JSON)",
+    "level_2_blueprint": "Technische Struktur (Graph/Schema)",
+    "level_3_program": "SVG/Code/Animation",
+    "level_4_lineage": "Registry/Fork/Archiv"
+  },
+  "derivation_chain": [
+    {
+      "source": ["svgs/agent_algorithm.svg", "svgs/agent_entity.svg"],
+      "derived": "svgs/genesis_main.svg",
+      "creative_delta": "3x3-Bit-Regelzustand + Doppelpanel + Gesichts-/Schraffurgrammatik",
+      "excluded": ["fremde_conway_muster"]
+    },
+    {
+      "source": ["svgs/agent_algorithm.svg", "svgs/agent_entity.svg"],
+      "derived": "svgs/agent_extensions.svg",
+      "creative_delta": "Fork-Leitungen + EXT-01/02/03 + bewegte Mini-Glider/Ketten",
+      "excluded": ["haupt_respawn", "selbstboot"]
+    },
+    {
+      "source": ["svgs/agent_algorithm.svg", "svgs/agent_entity.svg"],
+      "derived": "svgs/agent_all_patterns_final.svg",
+      "creative_delta": "Mono-Pixel-Zoo 4x4 px auf 5-px-Raster; nur A+B-Derivate",
+      "excluded": ["gosper_gun", "pentadecathlon", "r_pentomino", "lwss", "puffer"]
+    }
+  ],
+  "non_claimable": [
+    "conway_b3_s23",
+    "phi_mathematical_constant",
+    "golden_angle_mathematics",
+    "abstract_idea_of_blueprint_to_program"
+  ],
+  "claimable_expression": [
+    "concrete_svg_source",
+    "specific_pattern_combination",
+    "json_rulebooks",
+    "lineage_graph_and_registry",
+    "parity_manifest_structure",
+    "documentation_and_provenance_text"
+  ]
+}
