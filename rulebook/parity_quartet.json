@@ -1,0 +1,36 @@
+{
+  "quartet_id": "RFOF-QUARTET-RECURSION",
+  "principle": "1 Ganzes = 4/4; jedes 1/4 ist ein Ganzes und kann 1/4 des nächsten Ganzen sein.",
+  "single_dimension": "skaleninvariante Provenienz-Dimension",
+  "axes": {
+    "vertical_scale": ["dekomposition_1_zu_4", "komposition_4_zu_1", "selbstaehnlichkeit"],
+    "horizontal_duality": ["bauplan_zu_programm", "programm_zu_bauplan", "isomorphie"],
+    "boundary_exclusion": ["grenzziehung", "negativraum", "ausschlussaxiom"],
+    "temporal_monotonic": ["git_dag", "zeitstempel", "kein_reset"],
+    "structural_index": ["rekursiver_index", "quadtree_manifest", "datenbank_systematik"]
+  },
+  "quarters_of_whole": {
+    "q1_substance_independent": "Regel / Bauplan / Phi-Semantik",
+    "q2_substance_dependent": "Code / SVG / Pixel / JSON / Wirt",
+    "q3_environment_independent": "interner Takt / Memory-Kernel / Freeze",
+    "q4_environment_dependent": "Repo-Fork / Host / Quorum / Sandbox / Zeit"
+  },
+  "recursion_rule": {
+    "upward": "4 quarters -> 1 whole (with creative delta + exclusion)",
+    "downward": "1 whole -> 4 quarters (with concrete expression mapping)",
+    "invariant": "same 4-quarter structure on every level"
+  },
+  "non_claimable": [
+    "abstract_1_to_4_relation",
+    "conway_rules",
+    "phi_constant",
+    "general_recursion_idea"
+  ],
+  "claimable_expression": [
+    "concrete_quarter_assignment_per_svg",
+    "concrete_coupling_operators",
+    "exclusion_lists",
+    "recursive_manifest_structure",
+    "timestamped_git_lineage"
+  ]
+}
