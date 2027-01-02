@@ -31,6 +31,7 @@
     "orbital_spacing_source": "current_live_cell_bounds",
     "world_bounds_shrink": false,
     "viewport_policy": "fit_full_toroidal_world",
+    "frame_growth_source": "current_live_cell_bounds_each_generation",
     "all_algorithms_remain_in_view": true,
     "scroll_wraps_torus_without_hiding_algorithms": true
   },
