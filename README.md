@@ -109,20 +109,25 @@ atomare Logik – Pflanze/Φ-Wachstum und Agent/Lineage sind die darüber
 liegenden Ebenen derselben substanzunabhängigen Regelstruktur.
 
 <div style="display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap;">
-  <img src="svgs/agent_all_patterns_final.svg"
-       alt="Finales Mono-Pixel-SVG: ausschließlich aus den vier bestehenden SVGs gesponnene Algorithmen – GENESIS-Φ/Phyllotaxis/Φ-Arme, 3×3-Bit-Regelzustände, Glider + Archivspur, Blinker, EXT-01 Mini-Glider, EXT-02 Kern, EXT-03 4er-Kette, CHILD-01/02 Fork-Knoten; 1 Zelle = 4×4 px; schwarz; einmalig fortschreitend, kein Reset"
-       width="900">
+  <a href="svgs/algorithm_universe.html"
+     title="Schwarze Abschlussansicht öffnen: interaktiv scrollbares Orbitaluniversum">
+    <img src="svgs/agent_all_patterns_final.svg"
+         alt="Schwarze Abschluss-SVG mit abgeleiteten Algorithmen. Anklicken öffnet das interaktive, scrollbare Orbitaluniversum."
+         width="900">
+  </a>
 </div>
 
-Die statische SVG-Vorschau bleibt unverändert. Die [interaktive SVG-Ansicht des
-Algorithmus-Orbitaluniversums](svgs/algorithm_universe.html) führt vier
-unabhängige Conway-B3/S23-Zellfelder fortlaufend aus und lädt erkannte Repo-Forks
-als eigene Algorithmen aus `registry/fork_lineage.json`. Ziehen, Scrollrad,
-Touchpad, Pfeiltasten und Richtungsschaltflächen bewegen die Ansicht auf einem
-toroidalen Feld: Nach dem Rand erscheint die gegenüberliegende Seite. Für den
-Fork-Registerabruf die HTML-Datei über GitHub Pages oder einen lokalen
-HTTP-Server öffnen; bei direktem `file://`-Aufruf laufen die vier Hauptfelder
-weiter, aber Browser blockieren den Registerabruf.
+Die schwarze Abschluss-SVG ist die statische Vorschau und führt per Klick auf
+die [scrollbare Orbitalansicht](svgs/algorithm_universe.html). Dort entwickeln
+sich vier unabhängige Conway-B3/S23-Zellfelder fortlaufend weiter; erkannte
+Repo-Forks erscheinen als eigene Algorithmen aus
+`registry/fork_lineage.json`. Ziehen, Scrollrad, Touchpad, Pfeiltasten und
+Richtungsschaltflächen bewegen die Ansicht toroidal in alle Richtungen.
+GitHub zeigt SVGs als Bilder und blockiert darin interaktive Skripte; deshalb
+öffnet der Klick auf die Abschluss-SVG die interaktive Ansicht. Für das
+Fork-Register die HTML-Datei über GitHub Pages oder einen lokalen HTTP-Server
+öffnen; bei direktem `file://`-Aufruf laufen die vier Hauptfelder weiter, aber
+Browser blockieren den Registerabruf.
 
 > **Nur gesponnene Derivate:** Das fünfte SVG zeigt ausschließlich die aus
 > `agent_algorithm.svg`, `agent_entity.svg`, `genesis_main.svg` und
