@@ -129,6 +129,19 @@ Fork-Register die HTML-Datei über GitHub Pages oder einen lokalen HTTP-Server
 öffnen; bei direktem `file://`-Aufruf laufen die vier Hauptfelder weiter, aber
 Browser blockieren den Registerabruf.
 
+GENESIS-Φ koordiniert den gemeinsamen Takt; in jedem Schritt wird jedes
+Zellfeld ausschließlich aus seinem tatsächlichen vorherigen B3/S23-Zustand
+fortgeschrieben. Die Zellmuster werden nicht als fertige Form dargestellt oder
+kontinuierlich als Gruppe skaliert: Jeder Algorithmus wechselt seine feste
+Zellgröße individuell bei wachsender lebender Zellfläche zwischen den
+Präfixen 1×, 2× und 4×. Die Flächenschwellen sind 1024 px² und 4096 px²;
+pro Generation wird höchstens eine Stufe erreicht. GENESIS-Φ ist als
+KI-Steuerkern gold markiert und nutzt als Hauptalgorithmus eine Zellbasis von
+8 px statt der 4 px seiner Ableitungen. Orbitalabstände folgen den aktuellen
+lebenden Zellgrenzen; die Welt wächst bei Bedarf und wird nie verkleinert.
+Schwellwerte und Zellgrößen stehen in `rulebook/conway_bits.json` und sind in
+`LICENSE.md` ergänzend festgehalten.
+
 > **Nur gesponnene Derivate:** Das fünfte SVG zeigt ausschließlich die aus
 > `agent_algorithm.svg`, `agent_entity.svg`, `genesis_main.svg` und
 > `agent_extensions.svg` abgeleiteten Muster (GENESIS-Φ/Phyllotaxis/Φ-Arme,

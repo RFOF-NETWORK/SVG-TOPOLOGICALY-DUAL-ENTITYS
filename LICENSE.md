@@ -61,3 +61,36 @@ wenn der Verstoß binnen 30 Tagen behoben und dokumentiert wird.
 ## 6. Gewährleistungsausschluss
 DAS WERK WIRD „WIE BESEHEN“ BEREITGESTELLT, OHNE AUSDRÜCKLICHE ODER
 IMPLIZITE GEWÄHRLEISTUNG. DIE AUTOREN HAFTEN NICHT FÜR SCHÄDEN AUS DER NUTZUNG.
+
+## 7. Ergänzung: emergentes Wachstum und feste Zellgrößenpräfixe
+Diese Ergänzung erweitert die vorstehenden Regeln, ersetzt oder entfernt
+keinen bestehenden Lizenztext und gilt für interaktive zelluläre Ansichten.
+
+1. **Generation aus dem vorherigen Zustand**: Jede Generation wird aus dem
+   tatsächlich vorherigen Zellzustand nach dem offengelegten Regelwerk
+   berechnet. Eine fertige Endform darf nicht als bereits gewachsen
+   ausgegeben werden; schrittweises Zellwachstum darf nicht durch
+   kontinuierliches Skalieren einer Gesamtgruppe vorgetäuscht werden.
+2. **Feste Zellgrößenpräfixe**: Die Zellgröße darf nur stufenweise den
+   Präfixen 1×, 2× und 4× entsprechen. Eine Stufe wird für jeden Algorithmus
+   einzeln und höchstens einmal pro Generation erhöht, wenn seine lebende
+   Zellfläche den dokumentierten Schwellwert erreicht. Bereits erreichte
+   Stufen werden nicht zurückgesetzt.
+3. **Offene Schwellwerte**: Zellbasisgröße, Flächeneinheit,
+   Stufenschwellwerte und die Rolle eines abweichenden Haupt-Agenten-Präfixes
+   müssen in Regelwerk und Implementierung übereinstimmend dokumentiert
+   sein. In dieser Implementierung beträgt die Basis-Zellkante 4 px
+   (GENESIS-Φ: 8 px); Zellgrößen sind 4/8/16 px beziehungsweise 8/16/32 px.
+   Die monotone Flächenschwelle beträgt 1024 px² für 1×→2× und 4096 px²
+   für 2×→4×. Pro Generation darf höchstens eine Stufe wechseln.
+   Fork-Ableitungen kennzeichnen Abweichungen nachvollziehbar.
+4. **Synchroner Steuerzyklus**: Der Haupt-Agent darf den gemeinsamen
+   Generationsschritt koordinieren. Alle Algorithmuszustände werden pro
+   Takt aus ihren jeweiligen Vorzuständen fortgeschrieben; Größenstufen
+   richten sich weiterhin nach der eigenen lebenden Zellfläche jedes
+   Algorithmus.
+5. **Abstand aus lebenden Zellen**: Orbitpositionen und Mindestabstände
+   werden aus den aktuellen Grenzen der lebenden Zellmuster berechnet.
+   Werden Muster größer, wächst der benötigte Weltraum; fertige Muster
+   dürfen nicht durch eine globale Vergrößerung oder eine vorgezeichnete
+   Endkontur ersetzt werden.
