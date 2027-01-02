@@ -90,6 +90,8 @@
 
     .hint { opacity: 0.75; }
 
+    .embedded header, .embedded footer { display: none; }
+
     @media (max-width: 600px) {
       header, footer { padding: 8px 10px; font-size: 10px; }
       h1 { font-size: 11px; }
@@ -99,6 +101,11 @@
   </style>
 </head>
 <body>
+  <script>
+    if (new URLSearchParams(window.location.search).has("embed")) {
+      document.documentElement.classList.add("embedded");
+    }
+  </script>
   <header>
     <h1>GENESIS-Φ · ZELLULÄRES ORBITALUNIVERSUM</h1>
     <div id="status" role="status" aria-live="polite">Vier eigenständige Zellalgorithmen · B3/S23</div>

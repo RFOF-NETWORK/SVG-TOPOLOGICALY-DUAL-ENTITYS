@@ -135,3 +135,10 @@ Browser blockieren den Registerabruf.
 > 3×3-Regelzustände, Glider, Blinker, EXT-01/02/03, CHILD-01/02,
 > Archivspur). Fremde Conway-Muster wie Gosper Glider Gun, Pentadecathlon,
 > R-Pentomino, LWSS oder Puffer sind ausdrücklich nicht enthalten.
+
+## GitHub Pages
+
+Die [GitHub-Pages-Startseite](https://rfof-network.github.io/SVG-TOPOLOGICALY-DUAL-ENTITYS/)
+zeigt ausschließlich das interaktive schwarze Orbitaluniversum als randlose
+Webseite. Sie bindet die eigenständige HTML-Ansicht ein; GitHub Pages zeigt die
+statische SVG-Vorschau und die anderen SVG-Ansichten nicht als Seiteninhalt.
