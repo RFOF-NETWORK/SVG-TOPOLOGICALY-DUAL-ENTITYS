@@ -94,3 +94,7 @@ keinen bestehenden Lizenztext und gilt für interaktive zelluläre Ansichten.
    Werden Muster größer, wächst der benötigte Weltraum; fertige Muster
    dürfen nicht durch eine globale Vergrößerung oder eine vorgezeichnete
    Endkontur ersetzt werden.
+6. **Sichtfeld und Zellkonturen**: Die Ansicht passt den gesamten toroidalen
+   Weltraum in das Sichtfeld ein, damit Algorithmen beim Wachstum sichtbar
+   bleiben. Jede lebende Zelle behält unabhängig von ihrer Präfixgröße eine
+   erkennbare Kontur; größere Zellen dürfen facettierte Oberflächen erhalten.
