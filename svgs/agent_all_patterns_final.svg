@@ -14,6 +14,7 @@
       .pxAsh   { fill:#6f6f6f; shape-rendering:crispEdges; }
       .pxDim   { fill:#bdbdbd; shape-rendering:crispEdges; }
       .tag     { font-family:"Courier New", monospace; font-weight:700; fill:#bdbdbd; letter-spacing:1px; }
+      .interactiveLink { fill:#ffd166; text-decoration:underline; cursor:pointer; }
       .forkPx  { fill:none; stroke:#ff9f1c; stroke-width:1.4; stroke-dasharray:4 3; shape-rendering:crispEdges; }
     </style>
   </defs>
@@ -368,4 +369,9 @@
       DERIVED ARCHIVE FROZEN · NO RESET
     </text>
   </g>
+  <a href="algorithm_universe.html" target="_top" aria-label="Interaktives scrollbares Algorithmus-Orbitaluniversum öffnen">
+    <text class="tag interactiveLink" x="1170" y="666" font-size="9" text-anchor="end">
+      OPEN SCROLLABLE UNIVERSE →
+    </text>
+  </a>
 </svg>
