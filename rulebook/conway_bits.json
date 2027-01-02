@@ -26,8 +26,13 @@
     "live_area_thresholds": [1024, 4096],
     "maximum_tier_increases_per_generation": 1,
     "tier_changes_are_monotonic": true,
+    "cell_outline": "non_scaling_per_live_cell",
+    "holographic_facets_from_prefix": 2,
     "orbital_spacing_source": "current_live_cell_bounds",
-    "world_bounds_shrink": false
+    "world_bounds_shrink": false,
+    "viewport_policy": "fit_full_toroidal_world",
+    "all_algorithms_remain_in_view": true,
+    "scroll_wraps_torus_without_hiding_algorithms": true
   },
   "main_agent": {
     "id": "GENESIS-Φ",

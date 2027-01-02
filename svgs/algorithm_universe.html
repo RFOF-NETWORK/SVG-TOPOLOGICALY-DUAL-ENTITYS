@@ -134,8 +134,8 @@
     </nav>
   </main>
   <footer>
-    <span class="hint">Ziehen, Scrollrad oder Pfeiltasten · Welt schließt sich in alle Richtungen</span>
-    <span>GENESIS-Φ steuert synchrones Wachstum · Forks erhalten einen eigenen Seed</span>
+    <span class="hint">Gesamtes Orbitaluniversum bleibt im Blick · Ziehen/Scrollen verschiebt den Torus</span>
+    <span>Alle Zellgrößen mit Hologramm-Kontur · GENESIS-Φ koordiniert den Takt</span>
   </footer>
   <script>
     (() => {
@@ -231,17 +231,46 @@
         }
         const size = cellSize(algorithm);
         const fill = algorithm.id === "genesis-phi" ? "#ffd166" : algorithm.id.startsWith("fork-") ? "#7dff8a" : "#fff";
+        const outline = algorithm.id === "genesis-phi" ? "#fff0b0" : algorithm.id.startsWith("fork-") ? "#d9ffe0" : "#d8e8ff";
         const fragment = document.createDocumentFragment();
         for (const cell of algorithm.cells) {
           const [x, y] = cell.split(",").map(Number);
+          const left = x * size;
+          const top = y * size;
           fragment.append(element("rect", {
-            x: x * size,
-            y: y * size,
+            x: left,
+            y: top,
             width: size,
             height: size,
             fill,
+            "fill-opacity": 0.24,
+            stroke: outline,
+            "stroke-width": 1,
+            "stroke-opacity": 0.95,
+            "vector-effect": "non-scaling-stroke",
             "shape-rendering": "crispEdges"
           }));
+          if (size >= 8) {
+            const half = size / 2;
+            const upper = size * 0.24;
+            const lower = size * 0.48;
+            const inset = size * 0.76;
+            const facet = (points, opacity, facetFill) => element("polygon", {
+              points,
+              fill: facetFill,
+              "fill-opacity": opacity,
+              stroke: outline,
+              "stroke-width": 0.8,
+              "stroke-opacity": 0.9,
+              "vector-effect": "non-scaling-stroke",
+              "shape-rendering": "crispEdges"
+            });
+            fragment.append(
+              facet(`${left},${top + upper} ${left + half},${top} ${left + size},${top + upper} ${left + half},${top + lower}`, 0.7, fill),
+              facet(`${left},${top + upper} ${left + half},${top + lower} ${left + half},${top + size} ${left},${top + inset}`, 0.38, fill),
+              facet(`${left + half},${top + lower} ${left + size},${top + upper} ${left + size},${top + inset} ${left + half},${top + size}`, 0.22, "#000")
+            );
+          }
         }
         cellLayer.replaceChildren(fragment);
         const title = algorithm.body.querySelector("text");
@@ -330,8 +359,8 @@
 
       function renderTiles() {
         tileLayer.replaceChildren();
-        const cameraX = modulo((WORLD.width - VIEW.width) / 2 + camera.panX, WORLD.width);
-        const cameraY = modulo((WORLD.height - VIEW.height) / 2 + camera.panY, WORLD.height);
+        const cameraX = modulo(camera.panX, WORLD.width);
+        const cameraY = modulo(camera.panY, WORLD.height);
         for (const x of [-WORLD.width, 0, WORLD.width]) {
           for (const y of [-WORLD.height, 0, WORLD.height]) {
             tileLayer.append(element("use", {
@@ -383,10 +412,22 @@
 
         const extentX = Math.max(...algorithms.map(algorithm => Math.abs(offsets.get(algorithm).x) + algorithmRadius(algorithm)));
         const extentY = Math.max(...algorithms.map(algorithm => Math.abs(offsets.get(algorithm).y) + algorithmRadius(algorithm)));
-        WORLD.baseWidth = Math.max(WORLD.baseWidth, 3000, Math.ceil((extentX + ORBITAL_CLEARANCE) * 2));
-        WORLD.baseHeight = Math.max(WORLD.baseHeight, 1900, Math.ceil((extentY + ORBITAL_CLEARANCE) * 2));
+        const viewport = svg.getBoundingClientRect();
+        const aspect = viewport.width > 0 && viewport.height > 0 ? viewport.width / viewport.height : VIEW.width / VIEW.height;
+        const neededWidth = Math.max(3000, (extentX + ORBITAL_CLEARANCE) * 2);
+        const neededHeight = Math.max(1900, (extentY + ORBITAL_CLEARANCE) * 2);
+        WORLD.baseHeight = Math.max(
+          WORLD.baseHeight,
+          neededHeight,
+          WORLD.baseWidth / aspect,
+          neededWidth / aspect
+        );
+        WORLD.baseWidth = Math.max(WORLD.baseWidth, neededWidth, WORLD.baseHeight * aspect);
         WORLD.width = WORLD.baseWidth;
         WORLD.height = WORLD.baseHeight;
+        VIEW.width = WORLD.width;
+        VIEW.height = WORLD.height;
+        svg.setAttribute("viewBox", `0 0 ${VIEW.width} ${VIEW.height}`);
         worldBackgrounds.forEach(background => {
           background.setAttribute("width", WORLD.width);
           background.setAttribute("height", WORLD.height);
@@ -438,12 +479,13 @@
           renderTiles();
           return;
         }
-        moveCamera(Number(button.dataset.x) * 150, Number(button.dataset.y) * 150);
+        moveCamera(Number(button.dataset.x) * WORLD.width * 0.12, Number(button.dataset.y) * WORLD.height * 0.12);
       });
 
       svg.addEventListener("wheel", event => {
         event.preventDefault();
-        moveCamera(event.deltaX, event.deltaY);
+        const bounds = svg.getBoundingClientRect();
+        moveCamera(event.deltaX * WORLD.width / bounds.width, event.deltaY * WORLD.height / bounds.height);
       }, { passive: false });
 
       svg.addEventListener("pointerdown", event => {
@@ -468,15 +510,20 @@
 
       window.addEventListener("keydown", event => {
         const directions = {
-          ArrowLeft: [-120, 0],
-          ArrowRight: [120, 0],
-          ArrowUp: [0, -120],
-          ArrowDown: [0, 120]
+          ArrowLeft: [-WORLD.width * 0.1, 0],
+          ArrowRight: [WORLD.width * 0.1, 0],
+          ArrowUp: [0, -WORLD.height * 0.1],
+          ArrowDown: [0, WORLD.height * 0.1]
         };
         if (directions[event.key]) {
           event.preventDefault();
           moveCamera(...directions[event.key]);
         }
+      });
+
+      window.addEventListener("resize", () => {
+        updateUniverse();
+        renderTiles();
       });
 
       updateUniverse();

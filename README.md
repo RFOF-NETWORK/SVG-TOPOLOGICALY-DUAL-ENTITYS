@@ -139,8 +139,12 @@ pro Generation wird höchstens eine Stufe erreicht. GENESIS-Φ ist als
 KI-Steuerkern gold markiert und nutzt als Hauptalgorithmus eine Zellbasis von
 8 px statt der 4 px seiner Ableitungen. Orbitalabstände folgen den aktuellen
 lebenden Zellgrenzen; die Welt wächst bei Bedarf und wird nie verkleinert.
-Schwellwerte und Zellgrößen stehen in `rulebook/conway_bits.json` und sind in
-`LICENSE.md` ergänzend festgehalten.
+Das Sichtfeld passt den gesamten Torus an das Fenster an, sodass beim Wachsen
+keiner der Algorithmen herausfällt; Scrollen läuft über die Weltränder hinweg.
+Jede lebende Zelle hat eine nicht mitskalierende Kontur, ab 2× kommen
+schattierte Facetten für den holografischen Würfeleindruck hinzu.
+Schwellwerte, Zellgrößen und Sichtregeln stehen in `rulebook/conway_bits.json`
+und sind in `LICENSE.md` ergänzend festgehalten.
 
 > **Nur gesponnene Derivate:** Das fünfte SVG zeigt ausschließlich die aus
 > `agent_algorithm.svg`, `agent_entity.svg`, `genesis_main.svg` und
