@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>GENESIS-Φ · Algorithmus-Orbitaluniversum</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Courier New", monospace;
+      background: #000;
+      color: #ddd;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      background: #000;
+    }
+
+    header, footer {
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 16px;
+      background: #050505;
+      color: #c7c7c7;
+      font-size: 12px;
+    }
+
+    header { border-bottom: 1px solid #242424; }
+    footer { border-top: 1px solid #242424; }
+
+    h1 {
+      margin: 0;
+      color: #ffd166;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    #status { color: #9dffad; text-align: right; }
+    #status[data-error="true"] { color: #ffb347; }
+
+    main { position: relative; flex: 1; min-height: 0; }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+    }
+
+    svg.dragging { cursor: grabbing; }
+
+    .controls {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 42px);
+      gap: 4px;
+    }
+
+    button {
+      min-height: 38px;
+      border: 1px solid #5b5b5b;
+      border-radius: 4px;
+      background: #111;
+      color: #eee;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:hover, button:focus-visible { border-color: #ffd166; outline: none; }
+    .controls button:nth-child(1) { grid-column: 2; }
+    .controls button:nth-child(2) { grid-column: 1; grid-row: 2; }
+    .controls button:nth-child(3) { grid-column: 2; grid-row: 2; }
+    .controls button:nth-child(4) { grid-column: 3; grid-row: 2; }
+    .controls button:nth-child(5) { grid-column: 2; grid-row: 3; }
+    .controls .center { color: #ffd166; }
+
+    .hint { opacity: 0.75; }
+
+    @media (max-width: 600px) {
+      header, footer { padding: 8px 10px; font-size: 10px; }
+      h1 { font-size: 11px; }
+      .controls { right: 8px; bottom: 8px; grid-template-columns: repeat(3, 36px); }
+      button { min-height: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>GENESIS-Φ · ZELLULÄRES ORBITALUNIVERSUM</h1>
+    <div id="status" role="status" aria-live="polite">Vier eigenständige Zellalgorithmen · B3/S23</div>
+  </header>
+  <main>
+    <svg id="universe-view" viewBox="0 0 1200 760" role="img"
+         aria-label="Schwarzes, toroidales Universum mit unabhängig wachsenden Zellalgorithmen">
+      <defs>
+        <pattern id="micro-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M20 0H0V20" fill="none" stroke="#121212" stroke-width="0.7"/>
+        </pattern>
+        <g id="universe-content">
+          <rect width="3000" height="1900" fill="#000"/>
+          <rect width="3000" height="1900" fill="url(#micro-grid)"/>
+        </g>
+      </defs>
+      <rect width="1200" height="760" fill="#000"/>
+      <g id="tiles"></g>
+    </svg>
+    <nav class="controls" aria-label="Universum verschieben">
+      <button type="button" data-x="0" data-y="-1" aria-label="Nach oben scrollen">↑</button>
+      <button type="button" data-x="-1" data-y="0" aria-label="Nach links scrollen">←</button>
+      <button type="button" class="center" aria-label="Zum Anfang zurück">Φ</button>
+      <button type="button" data-x="1" data-y="0" aria-label="Nach rechts scrollen">→</button>
+      <button type="button" data-x="0" data-y="1" aria-label="Nach unten scrollen">↓</button>
+    </nav>
+  </main>
+  <footer>
+    <span class="hint">Ziehen, Scrollrad oder Pfeiltasten · Welt schließt sich in alle Richtungen</span>
+    <span>Generationen laufen unabhängig weiter · Forks erhalten einen eigenen Seed</span>
+  </footer>
+  <script>
+    (() => {
+      "use strict";
+
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const WORLD = { width: 3000, height: 1900 };
+      const VIEW = { width: 1200, height: 760 };
+      const CELL = 7;
+      const LIFE_RULES = { birth: new Set([3]), survive: new Set([2, 3]) };
+      const ROOT_ALGORITHMS = [
+        { id: "genesis-phi", name: "GENESIS-Φ · HAUPTALGORITHMUS", x: 220, y: 220, seed: "phi" },
+        { id: "ext-01", name: "EXT-01 · GLIDER-LINEAGE", x: 900, y: 220, seed: "glider-a" },
+        { id: "ext-02", name: "EXT-02 · BIT-ATOM", x: 220, y: 570, seed: "glider-b" },
+        { id: "ext-03", name: "EXT-03 · KETTENSPROSS", x: 900, y: 570, seed: "chain" }
+      ];
+      const content = document.querySelector("#universe-content");
+      const worldBackgrounds = content.querySelectorAll("rect");
+      const tileLayer = document.querySelector("#tiles");
+      const svg = document.querySelector("#universe-view");
+      const status = document.querySelector("#status");
+      const algorithms = [];
+      const camera = { x: 0, y: 0 };
+      let pointer = null;
+      let lastTick = 0;
+
+      function element(name, attributes = {}) {
+        const node = document.createElementNS(SVG_NS, name);
+        for (const [key, value] of Object.entries(attributes)) {
+          node.setAttribute(key, String(value));
+        }
+        return node;
+      }
+
+      function hash(text) {
+        let value = 2166136261;
+        for (const char of text) {
+          value ^= char.charCodeAt(0);
+          value = Math.imul(value, 16777619);
+        }
+        return value >>> 0;
+      }
+
+      function seededPattern(seed) {
+        const glider = [[1, 0], [2, 1], [0, 2], [1, 2], [2, 2]];
+        const random = hash(seed);
+        const rotate = random % 4;
+        const offset = (random >>> 3) % 5;
+        const first = glider.map(([x, y]) => {
+          for (let turn = 0; turn < rotate; turn += 1) [x, y] = [-y, x];
+          return [x + offset, y + (offset % 3)];
+        });
+        const second = glider.map(([x, y]) => [x + 32 + offset, y + 24]);
+        const cells = first.concat(second);
+        if (seed === "phi") {
+          cells.push([42, 22], [43, 22], [44, 22]);
+        } else if (seed === "chain") {
+          cells.push([42, 24], [43, 24], [44, 24], [45, 24]);
+        } else if (seed.startsWith("fork-")) {
+          cells.push([42 + offset, 22], [43 + offset, 22]);
+        } else if (seed === "glider-b") {
+          cells.push([42, 22], [42, 23], [42, 24]);
+        }
+        return cells;
+      }
+
+      function createAlgorithm(config) {
+        const cells = new Set(seededPattern(config.seed).map(([x, y]) => `${x},${y}`));
+        const group = element("g", { transform: `translate(${config.x} ${config.y})` });
+        group.append(
+          element("circle", { r: 20, fill: "none", stroke: "#ffd166", "stroke-width": 1, opacity: 0.45 }),
+          element("text", { x: 0, y: -38, fill: "#ffd166", "font-size": 13, "text-anchor": "middle" })
+        );
+        group.querySelector("text").textContent = config.name;
+        content.append(group);
+        const algorithm = { ...config, cells, group, generation: 0 };
+        algorithms.push(algorithm);
+        drawCells(algorithm);
+      }
+
+      function drawCells(algorithm) {
+        let cellLayer = algorithm.group.querySelector(".cells");
+        if (!cellLayer) {
+          cellLayer = element("g", { class: "cells" });
+          algorithm.group.append(cellLayer);
+        }
+        const fragment = document.createDocumentFragment();
+        for (const cell of algorithm.cells) {
+          const [x, y] = cell.split(",").map(Number);
+          fragment.append(element("rect", {
+            x: (x - 1) * CELL,
+            y: (y - 1) * CELL,
+            width: CELL - 1,
+            height: CELL - 1,
+            fill: "#fff",
+            "shape-rendering": "crispEdges"
+          }));
+        }
+        cellLayer.replaceChildren(fragment);
+        const title = algorithm.group.querySelector("text");
+        title.textContent = `${algorithm.name} · GEN ${algorithm.generation}`;
+      }
+
+      function step(algorithm) {
+        const neighbors = new Map();
+        for (const cell of algorithm.cells) {
+          const [x, y] = cell.split(",").map(Number);
+          for (let dy = -1; dy <= 1; dy += 1) {
+            for (let dx = -1; dx <= 1; dx += 1) {
+              if (dx === 0 && dy === 0) continue;
+              const key = `${x + dx},${y + dy}`;
+              neighbors.set(key, (neighbors.get(key) || 0) + 1);
+            }
+          }
+        }
+        const next = new Set();
+        for (const [cell, count] of neighbors) {
+          if (algorithm.cells.has(cell) ? LIFE_RULES.survive.has(count) : LIFE_RULES.birth.has(count)) {
+            next.add(cell);
+          }
+        }
+        algorithm.cells = next;
+        algorithm.generation += 1;
+        drawCells(algorithm);
+      }
+
+      function addFork(fork) {
+        if (!fork || !Number.isSafeInteger(Number(fork.fork_id)) || Number(fork.fork_id) <= 0) {
+          throw new Error("Ungültiger Fork-Eintrag im Register");
+        }
+        const id = String(fork.fork_id);
+        if (algorithms.some(algorithm => algorithm.id === `fork-${id}`)) return;
+        const index = algorithms.filter(algorithm => algorithm.id.startsWith("fork-")).length;
+        const x = 300 + (index % 4) * 650;
+        const y = 1000 + Math.floor(index / 4) * 500;
+        if (y + 500 > WORLD.height) {
+          WORLD.height = y + 500;
+          worldBackgrounds.forEach(background => background.setAttribute("height", WORLD.height));
+        }
+        createAlgorithm({
+          id: `fork-${id}`,
+          name: `${fork.full_name || `FORK-${id}`} · CHILD-Φ`,
+          x,
+          y,
+          seed: `fork-${id}`
+        });
+      }
+
+      function setStatus(message, isError = false) {
+        status.textContent = message;
+        status.dataset.error = String(isError);
+      }
+
+      async function loadForks() {
+        try {
+          const response = await fetch("../registry/fork_lineage.json", { cache: "no-store" });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const registry = await response.json();
+          if (!Array.isArray(registry.children)) throw new Error("Ungültige Fork-Liste");
+          registry.children.forEach(addFork);
+          renderTiles();
+          setStatus(`${algorithms.length} unabhängige Zellalgorithmen · B3/S23`);
+        } catch (error) {
+          setStatus(`Fork-Register nicht erreichbar (${error.message}); vier Hauptalgorithmen laufen weiter.`, true);
+        }
+      }
+
+      function renderTiles() {
+        tileLayer.replaceChildren();
+        for (const x of [-WORLD.width, 0, WORLD.width]) {
+          for (const y of [-WORLD.height, 0, WORLD.height]) {
+            tileLayer.append(element("use", {
+              href: "#universe-content",
+              transform: `translate(${x - camera.x} ${y - camera.y})`
+            }));
+          }
+        }
+      }
+
+      function moveCamera(dx, dy) {
+        camera.x = ((camera.x + dx) % WORLD.width + WORLD.width) % WORLD.width;
+        camera.y = ((camera.y + dy) % WORLD.height + WORLD.height) % WORLD.height;
+        renderTiles();
+      }
+
+      for (const config of ROOT_ALGORITHMS) createAlgorithm(config);
+      renderTiles();
+      loadForks();
+
+      window.setInterval(() => {
+        const now = performance.now();
+        if (now - lastTick < 560) return;
+        lastTick = now;
+        algorithms.forEach(step);
+      }, 120);
+
+      document.querySelector(".controls").addEventListener("click", event => {
+        const button = event.target.closest("button");
+        if (!button) return;
+        if (button.classList.contains("center")) {
+          camera.x = 0;
+          camera.y = 0;
+          renderTiles();
+          return;
+        }
+        moveCamera(Number(button.dataset.x) * 150, Number(button.dataset.y) * 150);
+      });
+
+      svg.addEventListener("wheel", event => {
+        event.preventDefault();
+        moveCamera(event.deltaX, event.deltaY);
+      }, { passive: false });
+
+      svg.addEventListener("pointerdown", event => {
+        pointer = { x: event.clientX, y: event.clientY };
+        svg.setPointerCapture(event.pointerId);
+        svg.classList.add("dragging");
+      });
+      svg.addEventListener("pointermove", event => {
+        if (!pointer) return;
+        const bounds = svg.getBoundingClientRect();
+        const scaleX = VIEW.width / bounds.width;
+        const scaleY = VIEW.height / bounds.height;
+        moveCamera((pointer.x - event.clientX) * scaleX, (pointer.y - event.clientY) * scaleY);
+        pointer = { x: event.clientX, y: event.clientY };
+      });
+      const stopDragging = () => {
+        pointer = null;
+        svg.classList.remove("dragging");
+      };
+      svg.addEventListener("pointerup", stopDragging);
+      svg.addEventListener("pointercancel", stopDragging);
+
+      window.addEventListener("keydown", event => {
+        const directions = {
+          ArrowLeft: [-120, 0],
+          ArrowRight: [120, 0],
+          ArrowUp: [0, -120],
+          ArrowDown: [0, 120]
+        };
+        if (directions[event.key]) {
+          event.preventDefault();
+          moveCamera(...directions[event.key]);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
