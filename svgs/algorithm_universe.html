@@ -142,7 +142,7 @@
       "use strict";
 
       const SVG_NS = "http://www.w3.org/2000/svg";
-      const WORLD = { width: 3000, height: 1900, baseWidth: 3000, baseHeight: 1900 };
+      const WORLD = { width: 1, height: 1, baseWidth: 1, baseHeight: 1 };
       const VIEW = { width: 1200, height: 760 };
       const CELL = 4;
       const CELL_SIZE_PREFIXES = [1, 2, 4];
@@ -414,8 +414,8 @@
         const extentY = Math.max(...algorithms.map(algorithm => Math.abs(offsets.get(algorithm).y) + algorithmRadius(algorithm)));
         const viewport = svg.getBoundingClientRect();
         const aspect = viewport.width > 0 && viewport.height > 0 ? viewport.width / viewport.height : VIEW.width / VIEW.height;
-        const neededWidth = Math.max(3000, (extentX + ORBITAL_CLEARANCE) * 2);
-        const neededHeight = Math.max(1900, (extentY + ORBITAL_CLEARANCE) * 2);
+        const neededWidth = Math.max(1, (extentX + ORBITAL_CLEARANCE) * 2);
+        const neededHeight = Math.max(1, (extentY + ORBITAL_CLEARANCE) * 2);
         WORLD.baseHeight = Math.max(
           WORLD.baseHeight,
           neededHeight,

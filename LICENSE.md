@@ -98,3 +98,7 @@ keinen bestehenden Lizenztext und gilt für interaktive zelluläre Ansichten.
    Weltraum in das Sichtfeld ein, damit Algorithmen beim Wachstum sichtbar
    bleiben. Jede lebende Zelle behält unabhängig von ihrer Präfixgröße eine
    erkennbare Kontur; größere Zellen dürfen facettierte Oberflächen erhalten.
+7. **Generationensynchroner Rahmen**: Die Maße des Weltraums folgen nach jeder
+   Generation den aktuellen Zellgrenzen und Orbitabständen. Eine feste
+   Mindestgröße darf sichtbares Wachstum nicht im Rahmen verbergen; einmal
+   erreichte Weltgrenzen werden nicht verkleinert.
