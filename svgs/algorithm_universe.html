@@ -108,11 +108,11 @@
   </script>
   <header>
     <h1>GENESIS-Φ · ZELLULÄRES ORBITALUNIVERSUM</h1>
-    <div id="status" role="status" aria-live="polite">Vier eigenständige Zellalgorithmen · B3/S23</div>
+    <div id="status" role="status" aria-live="polite">GENESIS-Φ · gemeinsamer Takt · B3/S23</div>
   </header>
   <main>
     <svg id="universe-view" viewBox="0 0 1200 760" role="img"
-         aria-label="Schwarzes, toroidales Universum mit unabhängig wachsenden Zellalgorithmen">
+         aria-label="Schwarzes, toroidales Universum mit synchron wachsenden Algorithmen und GENESIS-Φ KI-Steuerkern">
       <defs>
         <pattern id="micro-grid" width="20" height="20" patternUnits="userSpaceOnUse">
           <path d="M20 0H0V20" fill="none" stroke="#121212" stroke-width="0.7"/>
@@ -135,22 +135,25 @@
   </main>
   <footer>
     <span class="hint">Ziehen, Scrollrad oder Pfeiltasten · Welt schließt sich in alle Richtungen</span>
-    <span>Generationen laufen unabhängig weiter · Forks erhalten einen eigenen Seed</span>
+    <span>GENESIS-Φ steuert synchrones Wachstum · Forks erhalten einen eigenen Seed</span>
   </footer>
   <script>
     (() => {
       "use strict";
 
       const SVG_NS = "http://www.w3.org/2000/svg";
-      const WORLD = { width: 3000, height: 1900 };
+      const WORLD = { width: 3000, height: 1900, baseWidth: 3000, baseHeight: 1900 };
       const VIEW = { width: 1200, height: 760 };
-      const CELL = 7;
+      const CELL = 4;
+      const CELL_SIZE_PREFIXES = [1, 2, 4];
+      const LIVE_AREA_THRESHOLDS = [1024, 4096];
+      const ORBITAL_CLEARANCE = 220;
       const LIFE_RULES = { birth: new Set([3]), survive: new Set([2, 3]) };
       const ROOT_ALGORITHMS = [
-        { id: "genesis-phi", name: "GENESIS-Φ · HAUPTALGORITHMUS", x: 220, y: 220, seed: "phi" },
-        { id: "ext-01", name: "EXT-01 · GLIDER-LINEAGE", x: 900, y: 220, seed: "glider-a" },
-        { id: "ext-02", name: "EXT-02 · BIT-ATOM", x: 220, y: 570, seed: "glider-b" },
-        { id: "ext-03", name: "EXT-03 · KETTENSPROSS", x: 900, y: 570, seed: "chain" }
+        { id: "genesis-phi", name: "GENESIS-Φ · KI-STEUERKERN", angle: 0, baseCellSize: 8, seed: 74624 },
+        { id: "ext-01", name: "EXT-01 · GLIDER-LINEAGE", angle: -3 * Math.PI / 4, baseCellSize: CELL, seed: 74717 },
+        { id: "ext-02", name: "EXT-02 · BIT-ATOM", angle: -Math.PI / 4, baseCellSize: CELL, seed: 74795 },
+        { id: "ext-03", name: "EXT-03 · KETTENSPROSS", angle: Math.PI / 2, baseCellSize: CELL, seed: 74713 }
       ];
       const content = document.querySelector("#universe-content");
       const worldBackgrounds = content.querySelectorAll("rect");
@@ -158,9 +161,10 @@
       const svg = document.querySelector("#universe-view");
       const status = document.querySelector("#status");
       const algorithms = [];
-      const camera = { x: 0, y: 0 };
+      const camera = { panX: 0, panY: 0 };
       let pointer = null;
       let lastTick = 0;
+      let generation = 0;
 
       function element(name, attributes = {}) {
         const node = document.createElementNS(SVG_NS, name);
@@ -180,63 +184,90 @@
       }
 
       function seededPattern(seed) {
-        const glider = [[1, 0], [2, 1], [0, 2], [1, 2], [2, 2]];
-        const random = hash(seed);
-        const rotate = random % 4;
-        const offset = (random >>> 3) % 5;
-        const first = glider.map(([x, y]) => {
-          for (let turn = 0; turn < rotate; turn += 1) [x, y] = [-y, x];
-          return [x + offset, y + (offset % 3)];
-        });
-        const second = glider.map(([x, y]) => [x + 32 + offset, y + 24]);
-        const cells = first.concat(second);
-        if (seed === "phi") {
-          cells.push([42, 22], [43, 22], [44, 22]);
-        } else if (seed === "chain") {
-          cells.push([42, 24], [43, 24], [44, 24], [45, 24]);
-        } else if (seed.startsWith("fork-")) {
-          cells.push([42 + offset, 22], [43 + offset, 22]);
-        } else if (seed === "glider-b") {
-          cells.push([42, 22], [42, 23], [42, 24]);
+        let state = (typeof seed === "number" ? seed : hash(String(seed))) >>> 0;
+        if (state === 0) state = 1;
+        const cells = [];
+        for (let y = 0; y < 18; y += 1) {
+          for (let x = 0; x < 18; x += 1) {
+            state ^= state << 13;
+            state ^= state >>> 17;
+            state ^= state << 5;
+            state >>>= 0;
+            if (state / 0x100000000 < 0.22) cells.push([x - 9, y - 9]);
+          }
         }
         return cells;
       }
 
       function createAlgorithm(config) {
         const cells = new Set(seededPattern(config.seed).map(([x, y]) => `${x},${y}`));
-        const group = element("g", { transform: `translate(${config.x} ${config.y})` });
-        group.append(
-          element("circle", { r: 20, fill: "none", stroke: "#ffd166", "stroke-width": 1, opacity: 0.45 }),
-          element("text", { x: 0, y: -38, fill: "#ffd166", "font-size": 13, "text-anchor": "middle" })
-        );
-        group.querySelector("text").textContent = config.name;
+        const group = element("g", { class: config.id === "genesis-phi" ? "algorithm main-algorithm" : "algorithm" });
+        const body = element("g", { class: "algorithm-body" });
+        const title = element("text", {
+          x: 0,
+          y: 0,
+          fill: config.id === "genesis-phi" ? "#ffd166" : config.id.startsWith("fork-") ? "#7dff8a" : "#bdbdbd",
+          "font-size": 13,
+          "font-weight": config.id === "genesis-phi" ? 700 : 400,
+          "text-anchor": "middle"
+        });
+        body.append(title);
+        group.append(body);
         content.append(group);
-        const algorithm = { ...config, cells, group, generation: 0 };
+        const algorithm = { ...config, cells, group, body, generation, sizeTier: 0 };
         algorithms.push(algorithm);
         drawCells(algorithm);
       }
 
+      function cellSize(algorithm) {
+        return algorithm.baseCellSize * CELL_SIZE_PREFIXES[algorithm.sizeTier];
+      }
+
       function drawCells(algorithm) {
-        let cellLayer = algorithm.group.querySelector(".cells");
+        let cellLayer = algorithm.body.querySelector(".cells");
         if (!cellLayer) {
           cellLayer = element("g", { class: "cells" });
-          algorithm.group.append(cellLayer);
+          algorithm.body.insertBefore(cellLayer, algorithm.body.firstChild);
         }
+        const size = cellSize(algorithm);
+        const fill = algorithm.id === "genesis-phi" ? "#ffd166" : algorithm.id.startsWith("fork-") ? "#7dff8a" : "#fff";
         const fragment = document.createDocumentFragment();
         for (const cell of algorithm.cells) {
           const [x, y] = cell.split(",").map(Number);
           fragment.append(element("rect", {
-            x: (x - 1) * CELL,
-            y: (y - 1) * CELL,
-            width: CELL - 1,
-            height: CELL - 1,
-            fill: "#fff",
+            x: x * size,
+            y: y * size,
+            width: size,
+            height: size,
+            fill,
             "shape-rendering": "crispEdges"
           }));
         }
         cellLayer.replaceChildren(fragment);
-        const title = algorithm.group.querySelector("text");
-        title.textContent = `${algorithm.name} · GEN ${algorithm.generation}`;
+        const title = algorithm.body.querySelector("text");
+        const bounds = cellBounds(algorithm);
+        title.setAttribute("y", `${(bounds.minY - 2) * size}`);
+        title.textContent = `${algorithm.name} · GEN ${algorithm.generation} · ${algorithm.cells.size} ZELLEN · ${size}px`;
+      }
+
+      function cellBounds(algorithm) {
+        const coordinates = [...algorithm.cells].map(cell => cell.split(",").map(Number));
+        if (!coordinates.length) return { minX: 0, maxX: 0, minY: 0, maxY: 0 };
+        return {
+          minX: Math.min(...coordinates.map(([x]) => x)),
+          maxX: Math.max(...coordinates.map(([x]) => x)),
+          minY: Math.min(...coordinates.map(([, y]) => y)),
+          maxY: Math.max(...coordinates.map(([, y]) => y))
+        };
+      }
+
+      function algorithmRadius(algorithm) {
+        if (!algorithm.cells.size) return 0;
+        const size = cellSize(algorithm);
+        return Math.max(...[...algorithm.cells].map(cell => {
+          const [x, y] = cell.split(",").map(Number);
+          return Math.hypot(x * size, y * size) + size;
+        }));
       }
 
       function step(algorithm) {
@@ -259,7 +290,6 @@
         }
         algorithm.cells = next;
         algorithm.generation += 1;
-        drawCells(algorithm);
       }
 
       function addFork(fork) {
@@ -269,18 +299,12 @@
         const id = String(fork.fork_id);
         if (algorithms.some(algorithm => algorithm.id === `fork-${id}`)) return;
         const index = algorithms.filter(algorithm => algorithm.id.startsWith("fork-")).length;
-        const x = 300 + (index % 4) * 650;
-        const y = 1000 + Math.floor(index / 4) * 500;
-        if (y + 500 > WORLD.height) {
-          WORLD.height = y + 500;
-          worldBackgrounds.forEach(background => background.setAttribute("height", WORLD.height));
-        }
         createAlgorithm({
           id: `fork-${id}`,
           name: `${fork.full_name || `FORK-${id}`} · CHILD-Φ`,
-          x,
-          y,
-          seed: `fork-${id}`
+          angle: -Math.PI / 2 + index * 2.399963,
+          baseCellSize: CELL,
+          seed: hash(`fork-${id}`)
         });
       }
 
@@ -296,6 +320,7 @@
           const registry = await response.json();
           if (!Array.isArray(registry.children)) throw new Error("Ungültige Fork-Liste");
           registry.children.forEach(addFork);
+          updateUniverse();
           renderTiles();
           setStatus(`${algorithms.length} unabhängige Zellalgorithmen · B3/S23`);
         } catch (error) {
@@ -305,19 +330,80 @@
 
       function renderTiles() {
         tileLayer.replaceChildren();
+        const cameraX = modulo((WORLD.width - VIEW.width) / 2 + camera.panX, WORLD.width);
+        const cameraY = modulo((WORLD.height - VIEW.height) / 2 + camera.panY, WORLD.height);
         for (const x of [-WORLD.width, 0, WORLD.width]) {
           for (const y of [-WORLD.height, 0, WORLD.height]) {
             tileLayer.append(element("use", {
               href: "#universe-content",
-              transform: `translate(${x - camera.x} ${y - camera.y})`
+              transform: `translate(${x - cameraX} ${y - cameraY})`
             }));
           }
         }
       }
 
+      function modulo(value, divisor) {
+        return ((value % divisor) + divisor) % divisor;
+      }
+
+      function updateUniverse() {
+        const mainAlgorithm = algorithms.find(algorithm => algorithm.id === "genesis-phi");
+        const satellites = algorithms.filter(algorithm => algorithm !== mainAlgorithm);
+        const mainRadius = algorithmRadius(mainAlgorithm);
+        const offsets = new Map([[mainAlgorithm, { x: 0, y: 0 }]]);
+        const rootSatellites = satellites.filter(algorithm => !algorithm.id.startsWith("fork-"));
+        const forks = satellites.filter(algorithm => algorithm.id.startsWith("fork-"));
+
+        for (const algorithm of rootSatellites) {
+          const distance = mainRadius + algorithmRadius(algorithm) + ORBITAL_CLEARANCE;
+          offsets.set(algorithm, {
+            x: Math.cos(algorithm.angle) * distance,
+            y: Math.sin(algorithm.angle) * distance
+          });
+        }
+
+        if (forks.length) {
+          const largestFork = Math.max(...forks.map(algorithmRadius));
+          const largestRoot = Math.max(0, ...rootSatellites.map(algorithmRadius));
+          const chordRadius = forks.length > 1
+            ? (2 * largestFork + ORBITAL_CLEARANCE) / (2 * Math.sin(Math.PI / forks.length))
+            : 0;
+          const ringRadius = Math.max(
+            mainRadius + largestRoot + largestFork + ORBITAL_CLEARANCE * 2,
+            mainRadius + largestFork + ORBITAL_CLEARANCE,
+            chordRadius
+          );
+          forks.forEach((algorithm, index) => {
+            offsets.set(algorithm, {
+              x: Math.cos(algorithm.angle) * ringRadius,
+              y: Math.sin(algorithm.angle) * ringRadius
+            });
+          });
+        }
+
+        const extentX = Math.max(...algorithms.map(algorithm => Math.abs(offsets.get(algorithm).x) + algorithmRadius(algorithm)));
+        const extentY = Math.max(...algorithms.map(algorithm => Math.abs(offsets.get(algorithm).y) + algorithmRadius(algorithm)));
+        WORLD.baseWidth = Math.max(WORLD.baseWidth, 3000, Math.ceil((extentX + ORBITAL_CLEARANCE) * 2));
+        WORLD.baseHeight = Math.max(WORLD.baseHeight, 1900, Math.ceil((extentY + ORBITAL_CLEARANCE) * 2));
+        WORLD.width = WORLD.baseWidth;
+        WORLD.height = WORLD.baseHeight;
+        worldBackgrounds.forEach(background => {
+          background.setAttribute("width", WORLD.width);
+          background.setAttribute("height", WORLD.height);
+        });
+        const centerX = WORLD.width / 2;
+        const centerY = WORLD.height / 2;
+        for (const algorithm of algorithms) {
+          algorithm.generation = generation;
+          const offset = offsets.get(algorithm);
+          algorithm.group.setAttribute("transform", `translate(${centerX + offset.x} ${centerY + offset.y})`);
+          drawCells(algorithm);
+        }
+      }
+
       function moveCamera(dx, dy) {
-        camera.x = ((camera.x + dx) % WORLD.width + WORLD.width) % WORLD.width;
-        camera.y = ((camera.y + dy) % WORLD.height + WORLD.height) % WORLD.height;
+        camera.panX = modulo(camera.panX + dx, WORLD.width);
+        camera.panY = modulo(camera.panY + dy, WORLD.height);
         renderTiles();
       }
 
@@ -329,15 +415,26 @@
         const now = performance.now();
         if (now - lastTick < 560) return;
         lastTick = now;
-        algorithms.forEach(step);
+        generation += 1;
+        algorithms.forEach(algorithm => {
+          step(algorithm);
+          const sizeTier = algorithm.sizeTier;
+          const area = algorithm.cells.size * cellSize(algorithm) ** 2;
+          const threshold = LIVE_AREA_THRESHOLDS[sizeTier];
+          if (threshold !== undefined && area >= threshold) algorithm.sizeTier += 1;
+        });
+        updateUniverse();
+        renderTiles();
+        const mainAlgorithm = algorithms.find(algorithm => algorithm.id === "genesis-phi");
+        setStatus(`GENESIS-Φ steuert ${algorithms.length} Algorithmen · parallel Gen ${generation} · KI-Steuerkern ${cellSize(mainAlgorithm)}px · aktive Zellen wachsen aus B3/S23`);
       }, 120);
 
       document.querySelector(".controls").addEventListener("click", event => {
         const button = event.target.closest("button");
         if (!button) return;
         if (button.classList.contains("center")) {
-          camera.x = 0;
-          camera.y = 0;
+          camera.panX = 0;
+          camera.panY = 0;
           renderTiles();
           return;
         }
@@ -381,6 +478,9 @@
           moveCamera(...directions[event.key]);
         }
       });
+
+      updateUniverse();
+      renderTiles();
     })();
   </script>
 </body>
