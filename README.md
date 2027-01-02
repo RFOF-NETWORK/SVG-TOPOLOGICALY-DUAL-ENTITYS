@@ -114,6 +114,16 @@ liegenden Ebenen derselben substanzunabhängigen Regelstruktur.
        width="900">
 </div>
 
+Die statische SVG-Vorschau bleibt unverändert. Die [interaktive SVG-Ansicht des
+Algorithmus-Orbitaluniversums](svgs/algorithm_universe.html) führt vier
+unabhängige Conway-B3/S23-Zellfelder fortlaufend aus und lädt erkannte Repo-Forks
+als eigene Algorithmen aus `registry/fork_lineage.json`. Ziehen, Scrollrad,
+Touchpad, Pfeiltasten und Richtungsschaltflächen bewegen die Ansicht auf einem
+toroidalen Feld: Nach dem Rand erscheint die gegenüberliegende Seite. Für den
+Fork-Registerabruf die HTML-Datei über GitHub Pages oder einen lokalen
+HTTP-Server öffnen; bei direktem `file://`-Aufruf laufen die vier Hauptfelder
+weiter, aber Browser blockieren den Registerabruf.
+
 > **Nur gesponnene Derivate:** Das fünfte SVG zeigt ausschließlich die aus
 > `agent_algorithm.svg`, `agent_entity.svg`, `genesis_main.svg` und
 > `agent_extensions.svg` abgeleiteten Muster (GENESIS-Φ/Phyllotaxis/Φ-Arme,
